@@ -1,0 +1,85 @@
+/*
+ * Wiggle Strip: tokens
+ * Light, cheeky and hand-made, like a photocopied comic you get at a repair cafe.
+ * White paper under a tangerine header band whose bottom edge is a stroked sine wave.
+ * Chunky grotesque headlines, a friendly sans for everything else, butter-yellow tag
+ * buttons with hard black offset shadows, comic panels with thick ink borders, and a
+ * stick-figure narrator who talks in speech bubbles.
+ *
+ * Fonts (Google Fonts):
+ * <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+ */
+:root {
+  /* Surfaces */
+  --st-paper: #FFFDF8;
+  --st-white: #FFFFFF;
+  --st-blush: #F9E3D6;
+  --st-blush-deep: #F2CDB8;
+  --st-cream: #FFF6DE;
+
+  /* Ink */
+  --st-ink: #17130F;
+  --st-ink-soft: #3A332C;
+  --st-muted: #6E655C;
+  --st-faint: #A79D92;
+  --st-hair: #E9DDD2;
+
+  /* Accents */
+  --st-tangerine: #EC8636;
+  --st-tangerine-deep: #C9661B;
+  --st-tangerine-text: #A4500F;
+  --st-butter: #FDD94E;
+  --st-butter-deep: #E8BD1F;
+  --st-sky: #8DB4F0;
+  --st-sky-soft: #E4EEFD;
+  --st-sky-text: #2D5BA8;
+  --st-mint: #9AD7B0;
+  --st-mint-soft: #E3F5E9;
+  --st-mint-text: #23704A;
+
+  /* Fonts */
+  --st-display: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --st-sans: Figtree, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type scale */
+  --st-text-hero: clamp(44px, 6.6vw, 92px);
+  --st-text-h1: clamp(40px, 5.2vw, 70px);
+  --st-text-h2: clamp(32px, 3.8vw, 50px);
+  --st-text-h3: 23px;
+  --st-text-lead: 20px;
+  --st-text-body: 17px;
+  --st-text-article: 19px;
+  --st-text-small: 15px;
+  --st-text-micro: 13px;
+
+  /* Shape */
+  --st-border: 2px solid var(--st-ink);
+  --st-border-thick: 3px solid var(--st-ink);
+  --st-radius-sm: 4px;
+  --st-radius: 6px;
+  --st-radius-md: 10px;
+  --st-radius-lg: 16px;
+  --st-radius-round: 999px;
+  --st-shadow: 4px 4px 0 var(--st-ink);
+  --st-shadow-lift: 6px 6px 0 var(--st-ink);
+  --st-shadow-press: 1px 1px 0 var(--st-ink);
+  --st-shadow-card: 6px 7px 0 var(--st-ink);
+  --st-wave-height: 30px;
+
+  /* Space */
+  --st-space-1: 4px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-space-4: 16px;
+  --st-space-5: 24px;
+  --st-space-6: 32px;
+  --st-space-7: 48px;
+  --st-space-8: 64px;
+  --st-space-9: 96px;
+  --st-section: 104px;
+  --st-section-phone: 68px;
+
+  /* Widths */
+  --st-width: 1160px;
+  --st-width-text: 700px;
+}

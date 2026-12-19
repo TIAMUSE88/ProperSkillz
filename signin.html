@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in entry point for Proper Skills.">
+  <title>Sign In | Proper Skills</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
+      <div class="nav-links" id="main-links">
+        <a href="skills.html">Explore Skills</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="profiles.html">Explore Profiles</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-signin" href="signin.html" aria-current="page">Sign In</a>
+        <a class="button button--small" href="create.html">Create Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="signin-wrap">
+      <section class="signin-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Sign in to Proper Skills.</h1>
+        <p class="lead">This preview is here to show where account access will begin.</p>
+        <div class="notice" style="margin-top:20px">Sign-in is not connected in this preview. Please do not enter a real password.</div>
+        <form class="signin-form" id="signin-form" data-studio-form="sign-in">
+          <div class="field">
+            <label for="signin-email">Email address</label>
+            <input class="text-input" id="signin-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+          <button class="button button--purple" type="submit">Continue</button>
+        </form>
+        <p style="margin-top:22px">New to Proper Skills? <a class="card-link" href="create.html">Create your profile</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
+      <div class="footer-links"><a href="skills.html">Explore Skills</a><a href="profiles.html">Explore Profiles</a><a href="index.html#how-it-works">How It Works</a></div>
+    </div>
+  </footer>
+</body>
+</html>

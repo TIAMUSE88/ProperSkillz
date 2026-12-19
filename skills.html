@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse useful skills, career pathways and opportunities with Proper Skills.">
+  <title>Explore Skills | Proper Skills</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
+      <div class="nav-links" id="main-links">
+        <a href="skills.html" aria-current="page">Explore Skills</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="profiles.html">Explore Profiles</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-signin" href="signin.html">Sign In</a>
+        <a class="button button--small" href="create.html">Create Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro page-intro--lavender">
+      <div class="wrap">
+        <p class="eyebrow">EXPLORE SKILLS / FIND YOUR ROUTE</p>
+        <h1>See what your skills can lead to.</h1>
+        <p class="lead">Browse strengths, career pathways and example opportunities. Start with a skill you have, or one you want to build.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="search-field">
+            <label for="skill-search">Search skills and pathways</label>
+            <input class="text-input" id="skill-search" type="search" placeholder="Try teamwork or digital">
+          </div>
+          <div class="filter-row" aria-label="Filter skills">
+            <button class="filter-button" type="button" data-skill-filter="all" aria-pressed="true">All skills</button>
+            <button class="filter-button" type="button" data-skill-filter="digital" aria-pressed="false">Digital</button>
+            <button class="filter-button" type="button" data-skill-filter="people" aria-pressed="false">People</button>
+            <button class="filter-button" type="button" data-skill-filter="practical" aria-pressed="false">Practical</button>
+            <button class="filter-button" type="button" data-skill-filter="creative" aria-pressed="false">Creative</button>
+          </div>
+        </div>
+
+        <div class="grid grid--3" id="skills-list">
+          <article class="card skill-card" data-category="digital" data-search="digital problem solving data analysis technology">
+            <div class="icon-box" aria-hidden="true">01</div>
+            <h3>Digital problem solving</h3>
+            <p>Use digital tools to find answers, make a process easier or fix what is not working.</p>
+            <div class="card-meta"><span class="tag tag--purple">Digital</span><span class="tag">Problem solving</span></div>
+            <div class="card-footer"><span>Pathway idea: digital support</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+          <article class="card skill-card" data-category="people" data-search="communication listening teamwork customer people">
+            <div class="icon-box icon-box--rose" aria-hidden="true">02</div>
+            <h3>Clear communication</h3>
+            <p>Listen, explain and share information in a way that helps people move forward.</p>
+            <div class="card-meta"><span class="tag">People</span><span class="tag tag--green">Teamwork</span></div>
+            <div class="card-footer"><span>Pathway idea: customer support</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+          <article class="card skill-card" data-category="practical" data-search="organisation planning practical reliable">
+            <div class="icon-box icon-box--green" aria-hidden="true">03</div>
+            <h3>Planning and organisation</h3>
+            <p>Keep track of tasks, spot what needs doing and help a project stay on course.</p>
+            <div class="card-meta"><span class="tag tag--green">Practical</span><span class="tag">Organisation</span></div>
+            <div class="card-footer"><span>Pathway idea: project support</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+          <article class="card skill-card" data-category="creative" data-search="creative thinking ideas design content">
+            <div class="icon-box icon-box--yellow" aria-hidden="true">04</div>
+            <h3>Creative thinking</h3>
+            <p>Try fresh approaches, make ideas real and find a different way through a challenge.</p>
+            <div class="card-meta"><span class="tag tag--purple">Creative</span><span class="tag">Ideas</span></div>
+            <div class="card-footer"><span>Pathway idea: content and design</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+          <article class="card skill-card" data-category="practical" data-search="hands on building repair care practical">
+            <div class="icon-box icon-box--rose" aria-hidden="true">05</div>
+            <h3>Hands-on know-how</h3>
+            <p>Learn by doing, make and repair things, and take care with tools, materials and details.</p>
+            <div class="card-meta"><span class="tag">Practical</span><span class="tag tag--green">Making</span></div>
+            <div class="card-footer"><span>Pathway idea: technical training</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+          <article class="card skill-card" data-category="digital" data-search="data confidence spreadsheets research information">
+            <div class="icon-box" aria-hidden="true">06</div>
+            <h3>Working with information</h3>
+            <p>Gather useful details, check what they mean and turn them into clear next steps.</p>
+            <div class="card-meta"><span class="tag tag--purple">Digital</span><span class="tag">Research</span></div>
+            <div class="card-footer"><span>Pathway idea: data assistant</span><a class="card-link" href="create.html">Show this skill →</a></div>
+          </article>
+        </div>
+        <div class="empty-state" id="skills-empty" hidden>
+          <h2>No matching skills yet</h2>
+          <p>Try a shorter search or choose another skill group.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Employer opportunities</span>
+          <h2>Opportunities to learn by doing.</h2>
+          <p>Examples of the kinds of routes employers and training providers can share on Proper Skills.</p>
+        </div>
+        <article class="opportunity">
+          <div>
+            <span class="tag tag--green">Example opportunity</span>
+            <h3 style="margin-top:10px">Junior digital support pathway</h3>
+            <p>For curious problem-solvers who enjoy helping people make technology work for them.</p>
+          </div>
+          <div class="opportunity-side"><span class="tag tag--purple">Training route</span><p>Skills to explore: digital, communication</p></div>
+        </article>
+        <article class="opportunity">
+          <div>
+            <span class="tag tag--green">Example opportunity</span>
+            <h3 style="margin-top:10px">Creative project placement</h3>
+            <p>A chance to build a small portfolio while learning how a team plans and delivers a project.</p>
+          </div>
+          <div class="opportunity-side"><span class="tag tag--purple">Work experience</span><p>Skills to explore: ideas, teamwork</p></div>
+        </article>
+        <p class="help-text" style="margin-top:18px">These are sample listings for the preview, not live vacancies.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout">
+          <div><span class="section-kicker">Make it yours</span><h2>Show the strengths you are building.</h2><p>Connect the skills you recognise in yourself to the things you want to try next.</p></div>
+          <div class="callout-actions"><a class="button" href="create.html">Create your profile</a><a class="button button--light" href="profiles.html">Explore profiles</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
+      <div class="footer-links"><a href="index.html#how-it-works">How It Works</a><a href="profiles.html">Explore Profiles</a><a href="signin.html">Sign In</a></div>
+    </div>
+  </footer>
+</body>
+</html>

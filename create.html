@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Proper Skills profile to share your strengths and goals.">
+  <title>Create Profile | Proper Skills</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
+      <div class="nav-links" id="main-links">
+        <a href="skills.html">Explore Skills</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="profiles.html">Explore Profiles</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-signin" href="signin.html">Sign In</a>
+        <a class="button button--small" href="create.html" aria-current="page">Create Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">CREATE YOUR PROFILE / START WITH YOUR STRENGTHS</p>
+        <h1>Show what you bring.</h1>
+        <p class="lead">Add a few details about your skills, experience and goals. You can save a draft on this device and come back to it later.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="wrap form-layout">
+        <div class="form-card">
+          <form class="profile-form" id="profile-form">
+            <div class="notice">This preview saves your profile draft only in this browser. It is not published or sent to employers.</div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="profile-name">Name or display name</label>
+                <input class="text-input" id="profile-name" name="name" autocomplete="name" maxlength="60" required placeholder="What should people call you?">
+              </div>
+              <div class="field">
+                <label for="profile-location">Location</label>
+                <input class="text-input" id="profile-location" name="location" maxlength="80" placeholder="For example, London">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="profile-headline">A short headline</label>
+              <input class="text-input" id="profile-headline" name="headline" maxlength="100" required placeholder="For example, Curious problem-solver building digital skills">
+              <small>One sentence that gives people a first sense of you.</small>
+            </div>
+
+            <fieldset>
+              <legend>Skills and experience</legend>
+              <p class="help-text" style="margin:0 0 12px">Choose a few strengths you want people to notice.</p>
+              <div class="check-grid">
+                <label class="check-option"><input type="checkbox" name="skills" value="Communication"><span>Communication</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Teamwork"><span>Teamwork</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Problem solving"><span>Problem solving</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Digital skills"><span>Digital skills</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Creative thinking"><span>Creative thinking</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Planning and organisation"><span>Planning and organisation</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Practical skills"><span>Practical skills</span></label>
+                <label class="check-option"><input type="checkbox" name="skills" value="Customer care"><span>Customer care</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="profile-about">Experience and what you have learned</label>
+              <textarea class="text-area" id="profile-about" name="about" maxlength="600" placeholder="Share experience from work, study, volunteering, caring, hobbies or life."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="profile-projects">Projects and work samples</label>
+              <textarea class="text-area" id="profile-projects" name="projects" maxlength="500" placeholder="Tell people about something you made, helped with or are proud of."></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="profile-training">Certificates and training</label>
+                <textarea class="text-area" id="profile-training" name="training" maxlength="400" placeholder="Courses, certificates or training you have completed"></textarea>
+              </div>
+              <div class="field">
+                <label for="profile-goals">Career goals and interests</label>
+                <textarea class="text-area" id="profile-goals" name="goals" maxlength="400" placeholder="What would you like to explore next?"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Save profile draft</button>
+              <button class="button button--light" type="button" id="clear-profile">Clear draft</button>
+            </div>
+            <p class="status-message" id="profile-status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="preview-card" aria-live="polite">
+          <span class="section-kicker">Your preview</span>
+          <h2>A profile in progress</h2>
+          <div id="profile-preview">
+            <div class="avatar" style="margin-top:20px" aria-hidden="true">PS</div>
+            <p class="preview-name">Your name will appear here</p>
+            <p>Add a headline and a few strengths to start shaping your profile.</p>
+          </div>
+          <p class="help-text">Your draft stays on this device in this preview.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
+      <div class="footer-links"><a href="skills.html">Explore Skills</a><a href="profiles.html">Explore Profiles</a><a href="signin.html">Sign In</a></div>
+    </div>
+  </footer>
+</body>
+</html>

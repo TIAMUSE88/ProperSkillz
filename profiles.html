@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover example learner profiles and the strengths they bring.">
+  <title>Explore Profiles | Proper Skills</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
+      <div class="nav-links" id="main-links">
+        <a href="skills.html">Explore Skills</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="profiles.html" aria-current="page">Explore Profiles</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-signin" href="signin.html">Sign In</a>
+        <a class="button button--small" href="create.html">Create Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro page-intro--lavender">
+      <div class="wrap">
+        <p class="eyebrow">EXPLORE PROFILES / SEE THE PERSON</p>
+        <h1>Meet people through what they can do.</h1>
+        <p class="lead">Explore sample profiles built around strengths, projects and what people hope to do next. These examples show how Proper Skills can help people stand out.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="search-field">
+            <label for="profile-search">Search profiles or strengths</label>
+            <input class="text-input" id="profile-search" type="search" placeholder="Try creative or teamwork">
+          </div>
+          <p class="help-text">Sample profiles for this website preview</p>
+        </div>
+
+        <div class="grid grid--3" id="profiles-list">
+          <article class="card person-card" data-search="aisha digital design teamwork college web">
+            <div class="person-top"><div class="avatar" aria-hidden="true">AM</div><div><h3>Aisha M.</h3><p>College learner · Digital media</p></div></div>
+            <p>I like turning rough ideas into clear, useful designs. I am building my confidence with web projects and working with feedback.</p>
+            <div class="tag-list"><span class="tag tag--purple">Digital design</span><span class="tag tag--green">Teamwork</span><span class="tag">Problem solving</span></div>
+            <div class="card-footer"><span>Looking for: creative work experience</span></div>
+          </article>
+          <article class="card person-card" data-search="jay practical repair customer communication apprenticeship">
+            <div class="person-top"><div class="avatar" style="background:#FCE3F0" aria-hidden="true">JR</div><div><h3>Jay R.</h3><p>Apprentice · Practical skills</p></div></div>
+            <p>I enjoy hands-on tasks, learning how things work and helping customers feel looked after.</p>
+            <div class="tag-list"><span class="tag">Practical</span><span class="tag tag--green">Reliable</span><span class="tag tag--purple">Communication</span></div>
+            <div class="card-footer"><span>Interested in: technical training</span></div>
+          </article>
+          <article class="card person-card" data-search="leah career change organisation data planning">
+            <div class="person-top"><div class="avatar" style="background:#FFF5C8" aria-hidden="true">LK</div><div><h3>Leah K.</h3><p>Career changer · Project support</p></div></div>
+            <p>After years of organising busy community events, I am exploring how my planning and people skills can transfer into project work.</p>
+            <div class="tag-list"><span class="tag tag--green">Organisation</span><span class="tag">Planning</span><span class="tag tag--purple">People skills</span></div>
+            <div class="card-footer"><span>Looking for: an entry route into project work</span></div>
+          </article>
+          <article class="card person-card" data-search="sam self taught creative writing content portfolio">
+            <div class="person-top"><div class="avatar" style="background:#DDF8ED" aria-hidden="true">ST</div><div><h3>Sam T.</h3><p>Self-taught learner · Content</p></div></div>
+            <p>I write short explainers and make social content for local groups. I am keen to grow a portfolio and learn with a team.</p>
+            <div class="tag-list"><span class="tag tag--purple">Writing</span><span class="tag">Creative</span><span class="tag tag--green">Self-directed</span></div>
+            <div class="card-footer"><span>Interested in: content and communications</span></div>
+          </article>
+          <article class="card person-card" data-search="maria graduate research data communication">
+            <div class="person-top"><div class="avatar" style="background:#E8E0FF" aria-hidden="true">MP</div><div><h3>Maria P.</h3><p>Graduate · Research</p></div></div>
+            <p>I enjoy finding patterns in information and sharing the useful details in a way people can act on.</p>
+            <div class="tag-list"><span class="tag tag--purple">Research</span><span class="tag">Data confidence</span><span class="tag tag--green">Communication</span></div>
+            <div class="card-footer"><span>Looking for: a first research role</span></div>
+          </article>
+          <article class="card person-card" data-search="noah school leaver teamwork practical customer">
+            <div class="person-top"><div class="avatar" style="background:#F9D5E9" aria-hidden="true">NB</div><div><h3>Noah B.</h3><p>School leaver · People and service</p></div></div>
+            <p>I am good at staying calm, pitching in and making sure everyone knows what needs doing.</p>
+            <div class="tag-list"><span class="tag">Teamwork</span><span class="tag tag--green">Dependable</span><span class="tag tag--purple">Customer care</span></div>
+            <div class="card-footer"><span>Interested in: a first job and training</span></div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="profiles-empty" hidden>
+          <h2>No profiles match that search</h2>
+          <p>Try another name or strength, or clear the search to see all examples.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="wrap grid grid--2" style="align-items:center">
+        <div>
+          <span class="section-kicker">For people finding talent</span>
+          <h2>Look beyond a familiar CV.</h2>
+          <p class="lead">Employers and training providers can explore strengths, projects and goals, and get a fuller picture of someone’s potential.</p>
+        </div>
+        <div class="card">
+          <h3>Bring your strengths into view</h3>
+          <p>Build a profile that shows what you have done, what you are learning and where you want to go next.</p>
+          <a class="card-link" href="create.html">Create your profile →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
+      <div class="footer-links"><a href="skills.html">Explore Skills</a><a href="index.html#how-it-works">How It Works</a><a href="signin.html">Sign In</a></div>
+    </div>
+  </footer>
+</body>
+</html>
