@@ -1849,3 +1849,149 @@ legend { color: var(--st-navy); }
     padding: 20px;
   }
 }
+
+/* Skills Passport builder additions */
+.completion-panel {
+  padding: 16px;
+  border: 1px solid var(--st-hair);
+  border-radius: 12px;
+  background: #F7F4FB;
+}
+.completion-heading,
+.evidence-builder-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.completion-heading h2,
+.evidence-builder-heading h2 {
+  color: var(--st-navy);
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+.completion-heading span {
+  color: var(--st-deep-purple);
+  font-weight: 800;
+}
+.completion-panel progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: #E8E2EE;
+  accent-color: var(--st-deep-purple);
+}
+.completion-panel progress::-webkit-progress-bar { background: #E8E2EE; border-radius: 99px; }
+.completion-panel progress::-webkit-progress-value { background: var(--st-deep-purple); border-radius: 99px; }
+.completion-panel progress::-moz-progress-bar { background: var(--st-deep-purple); border-radius: 99px; }
+
+.skill-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.check-option .skill-level {
+  width: 100%;
+  min-height: 38px;
+  grid-column: 1 / -1;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.check-option:has(.skill-level:not([hidden])) {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+}
+.evidence-builder {
+  display: grid;
+  gap: 14px;
+}
+.evidence-builder-heading {
+  align-items: flex-start;
+}
+.evidence-builder-heading .help-text {
+  max-width: 560px;
+}
+.evidence-items {
+  display: grid;
+  gap: 14px;
+}
+.evidence-item {
+  position: relative;
+  padding: 20px;
+  background: #FFFFFF;
+}
+.evidence-item legend {
+  max-width: calc(100% - 90px);
+}
+.remove-evidence {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--st-hair);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--st-navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+.remove-evidence:hover {
+  background: #F1EAF8;
+  border-color: var(--st-deep-purple);
+}
+.evidence-public-option {
+  max-width: 680px;
+  margin-top: 10px;
+}
+.evidence-file {
+  padding: 8px;
+  font-size: 14px;
+}
+.opportunity-types {
+  grid-template-columns: 1fr 1fr;
+}
+.preview-evidence-card {
+  padding-bottom: 12px;
+}
+.preview-evidence-card > .tag {
+  margin: 2px 0 8px;
+}
+.form-actions .button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.preview-card:focus {
+  outline: 3px solid var(--st-deep-purple);
+  outline-offset: 4px;
+}
+#profile-industries {
+  min-height: 132px;
+}
+#profile-industries option {
+  padding: 5px;
+}
+
+@media (max-width: 640px) {
+  .skill-tools,
+  .opportunity-types {
+    grid-template-columns: 1fr;
+  }
+  .evidence-builder-heading {
+    flex-direction: column;
+  }
+  .evidence-builder-heading .button {
+    width: 100%;
+  }
+  .evidence-item {
+    padding: 16px 12px;
+  }
+}

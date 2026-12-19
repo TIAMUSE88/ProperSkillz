@@ -42,7 +42,16 @@
       <div class="wrap form-layout">
         <div class="form-card">
           <form class="profile-form" id="profile-form">
-            <div class="notice">This preview saves your profile draft only in this browser. It is not published or sent to employers.</div>
+            <div class="notice">This preview saves your profile draft only in this browser. It is private by default, not published or sent to employers.</div>
+
+            <section class="completion-panel" aria-labelledby="completion-title">
+              <div class="completion-heading">
+                <h2 id="completion-title">Profile completion</h2>
+                <span id="completion-value">0%</span>
+              </div>
+              <progress id="profile-progress" max="100" value="0" aria-label="Profile completion">0%</progress>
+              <p class="help-text">A simple checklist of profile details, not an employability score.</p>
+            </section>
 
             <div class="form-grid">
               <div class="field">
@@ -64,15 +73,32 @@
             <fieldset>
               <legend>Skills and experience</legend>
               <p class="help-text" style="margin:0 0 12px">Choose a few strengths you want people to notice.</p>
-              <div class="check-grid">
-                <label class="check-option"><input type="checkbox" name="skills" value="Communication"><span>Communication</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Teamwork"><span>Teamwork</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Problem solving"><span>Problem solving</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Digital skills"><span>Digital skills</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Creative thinking"><span>Creative thinking</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Planning and organisation"><span>Planning and organisation</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Practical skills"><span>Practical skills</span></label>
-                <label class="check-option"><input type="checkbox" name="skills" value="Customer care"><span>Customer care</span></label>
+              <div class="skill-tools">
+                <div class="field">
+                  <label for="skill-search-builder">Search skills</label>
+                  <input class="text-input" id="skill-search-builder" type="search" placeholder="Search by skill">
+                </div>
+                <div class="field">
+                  <label for="skill-category">Category</label>
+                  <select class="select-input" id="skill-category">
+                    <option value="all">All categories</option>
+                    <option value="people">People</option>
+                    <option value="digital">Digital</option>
+                    <option value="creative">Creative</option>
+                    <option value="practical">Practical</option>
+                  </select>
+                </div>
+              </div>
+              <p class="help-text" id="skill-search-empty" hidden>No skills match that search. Try another word or category.</p>
+              <div class="check-grid" id="builder-skills">
+                <label class="check-option" data-skill-category="people"><input type="checkbox" name="skills" value="Communication"><span>Communication</span></label>
+                <label class="check-option" data-skill-category="people"><input type="checkbox" name="skills" value="Teamwork"><span>Teamwork</span></label>
+                <label class="check-option" data-skill-category="people"><input type="checkbox" name="skills" value="people"><span>Problem solving</span></label>
+                <label class="check-option" data-skill-category="digital"><input type="checkbox" name="skills" value="Digital skills"><span>Digital skills</span></label>
+                <label class="check-option" data-skill-category="creative"><input type="checkbox" name="skills" value="Creative thinking"><span>Creative thinking</span></label>
+                <label class="check-option" data-skill-category="practical"><input type="checkbox" name="skills" value="Planning and organisation"><span>Planning and organisation</span></label>
+                <label class="check-option" data-skill-category="practical"><input type="checkbox" name="skills" value="Practical skills"><span>Practical skills</span></label>
+                <label class="check-option" data-skill-category="people"><input type="checkbox" name="skills" value="Customer care"><span>Customer care</span></label>
               </div>
               <div class="field custom-skill-field">
                 <label for="profile-custom-skills">Add your own skills</label>
@@ -105,15 +131,99 @@
               </div>
             </fieldset>
 
-            <div class="field">
-              <label for="profile-goals">Career goals and interests</label>
-              <textarea class="text-area" id="profile-goals" name="goals" maxlength="400" placeholder="What would you like to explore next?"></textarea>
-            </div>
+            <fieldset class="career-fields">
+              <legend>Career direction</legend>
+              <p class="help-text" style="margin:0 0 12px">Choose what you are curious about. You can change these at any time.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profile-industries">Industries</label>
+                  <select class="select-input" id="profile-industries" name="industries" multiple size="5" aria-describedby="industry-hint">
+                    <option>Creative and media</option><option>Digital and technology</option><option>Education and training</option><option>Health and care</option><option>Construction and engineering</option><option>Business and finance</option><option>Retail and hospitality</option><option>Public and community services</option>
+                  </select>
+                  <small id="industry-hint">Select one or more. Use Ctrl (Windows) or Command (Mac) to choose several.</small>
+                </div>
+                <div class="field">
+                  <label for="profile-interests">Career interests</label>
+                  <input class="text-input" id="profile-interests" name="interests" maxlength="240" placeholder="For example, design, helping people">
+                  <small>Separate interests with commas.</small>
+                </div>
+                <div class="field">
+                  <label for="profile-roles">Roles you are working towards</label>
+                  <input class="text-input" id="profile-roles" name="roles" maxlength="240" placeholder="For example, junior designer">
+                  <small>Separate roles with commas.</small>
+                </div>
+                <div class="field">
+                  <span class="field-label">Opportunity types</span>
+                  <div class="check-grid opportunity-types">
+                    <label class="check-option"><input type="checkbox" name="opportunities" value="Apprenticeships"><span>Apprenticeships</span></label>
+                    <label class="check-option"><input type="checkbox" name="opportunities" value="Entry-level jobs"><span>Entry-level jobs</span></label>
+                    <label class="check-option"><input type="checkbox" name="opportunities" value="Internships"><span>Internships</span></label>
+                    <label class="check-option"><input type="checkbox" name="opportunities" value="Work experience"><span>Work experience</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <section class="evidence-builder" aria-labelledby="evidence-heading">
+              <div class="evidence-builder-heading">
+                <div>
+                  <h2 id="evidence-heading">Supporting evidence</h2>
+                  <p class="help-text">Add links or files that show your work. Evidence is private unless you choose to mark it public.</p>
+                </div>
+                <button class="button button--light button--small" type="button" id="add-evidence">Add evidence</button>
+              </div>
+              <div id="evidence-items" class="evidence-items"></div>
+              <template id="evidence-template">
+                <fieldset class="evidence-item">
+                  <legend class="evidence-item-legend">Evidence item</legend>
+                  <button class="remove-evidence" type="button" aria-label="Remove this evidence item">Remove</button>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="evidence-title-label">Title</label>
+                      <input class="text-input evidence-title" maxlength="100" placeholder="For example, Community website project">
+                    </div>
+                    <div class="field">
+                      <label class="evidence-kind-label">Evidence type</label>
+                      <select class="select-input evidence-kind">
+                        <option value="Project">Project</option><option value="GitHub repository">GitHub repository</option><option value="Portfolio website">Portfolio website</option><option value="Certificate">Certificate</option><option value="Coursework">Coursework</option><option value="Image">Image</option><option value="PDF">PDF</option><option value="Work sample">Work sample</option><option value="Other link">Other link</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="evidence-description-label">Description</label>
+                    <textarea class="text-area evidence-description" maxlength="300" placeholder="What does this show, and what did you contribute?"></textarea>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="evidence-link-label">Link (optional)</label>
+                      <input class="text-input evidence-link" type="url" placeholder="https://">
+                    </div>
+                    <div class="field">
+                      <label class="evidence-file-label">Attach an image, PDF or work sample (optional)</label>
+                      <input class="text-input evidence-file" type="file" accept="image/*,.pdf,.doc,.docx,.txt,.ppt,.pptx">
+                      <small class="evidence-file-note">Files are kept in this browser draft only. Maximum file size: 1.5 MB.</small>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="evidence-related-label">Related skills</label>
+                    <input class="text-input evidence-related" maxlength="180" placeholder="For example, communication, planning">
+                  </div>
+                  <label class="check-option evidence-public-option">
+                    <input class="evidence-public" type="checkbox">
+                    <span>Allow this evidence to be public when secure profile publishing is available</span>
+                  </label>
+                  <p class="evidence-file-status help-text" aria-live="polite"></p>
+                </fieldset>
+              </template>
+            </section>
 
             <div class="form-actions">
-              <button class="button" type="submit">Save profile draft</button>
-              <button class="button button--light" type="button" id="clear-profile">Clear draft</button>
+              <button class="button" type="submit">Save Draft</button>
+              <button class="button button--light" type="button" id="preview-profile">Preview Profile</button>
+              <button class="button button--quiet" type="button" id="publish-profile" disabled aria-describedby="publish-note">Publish Profile</button>
+              <button class="button button--quiet" type="button" id="clear-profile">Clear draft</button>
             </div>
+            <p class="help-text" id="publish-note">Publishing is unavailable in this preview. Secure sign-in and persistent storage are needed before profiles can be shared publicly.</p>
             <p class="status-message" id="profile-status" aria-live="polite"></p>
           </form>
         </div>
