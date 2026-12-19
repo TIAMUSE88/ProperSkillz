@@ -74,6 +74,11 @@
                 <label class="check-option"><input type="checkbox" name="skills" value="Practical skills"><span>Practical skills</span></label>
                 <label class="check-option"><input type="checkbox" name="skills" value="Customer care"><span>Customer care</span></label>
               </div>
+              <div class="field custom-skill-field">
+                <label for="profile-custom-skills">Add your own skills</label>
+                <input class="text-input" id="profile-custom-skills" name="customSkills" maxlength="240" placeholder="For example, photography, budgeting">
+                <small>Separate skills with commas. They will appear alongside your selected strengths.</small>
+              </div>
             </fieldset>
 
             <div class="field">
@@ -81,20 +86,28 @@
               <textarea class="text-area" id="profile-about" name="about" maxlength="600" placeholder="Share experience from work, study, volunteering, caring, hobbies or life."></textarea>
             </div>
 
-            <div class="field">
-              <label for="profile-projects">Projects and work samples</label>
-              <textarea class="text-area" id="profile-projects" name="projects" maxlength="500" placeholder="Tell people about something you made, helped with or are proud of."></textarea>
-            </div>
+            <fieldset class="evidence-fields">
+              <legend>Evidence and achievements</legend>
+              <p class="help-text" style="margin:0 0 12px">Add examples that help people see your skills in practice.</p>
+              <div class="field">
+                <label for="profile-projects">Projects</label>
+                <textarea class="text-area" id="profile-projects" name="projects" maxlength="500" placeholder="What did you make, improve or help deliver?"></textarea>
+              </div>
+              <div class="form-grid" style="margin-top:16px">
+                <div class="field">
+                  <label for="profile-training">Certificates and training</label>
+                  <textarea class="text-area" id="profile-training" name="training" maxlength="400" placeholder="Courses, certificates or training you have completed"></textarea>
+                </div>
+                <div class="field">
+                  <label for="profile-work-samples">Work samples</label>
+                  <textarea class="text-area" id="profile-work-samples" name="workSamples" maxlength="400" placeholder="Links or notes about work you can share"></textarea>
+                </div>
+              </div>
+            </fieldset>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="profile-training">Certificates and training</label>
-                <textarea class="text-area" id="profile-training" name="training" maxlength="400" placeholder="Courses, certificates or training you have completed"></textarea>
-              </div>
-              <div class="field">
-                <label for="profile-goals">Career goals and interests</label>
-                <textarea class="text-area" id="profile-goals" name="goals" maxlength="400" placeholder="What would you like to explore next?"></textarea>
-              </div>
+            <div class="field">
+              <label for="profile-goals">Career goals and interests</label>
+              <textarea class="text-area" id="profile-goals" name="goals" maxlength="400" placeholder="What would you like to explore next?"></textarea>
             </div>
 
             <div class="form-actions">

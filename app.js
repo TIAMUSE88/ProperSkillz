@@ -83,6 +83,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function collectProfile() {
+    if (!profileForm) return {};
+
+    const formData = new FormData(profileForm);
+    return {
+      name: String(formData.get("name") || "").trim(),
+      location: String(formData.get("location") || "").trim(),
+      headline: String(formData.get("headline") || "").trim(),
+      skills: formData.getAll("skills").map((skill) => String(skill)),
+      customSkills: String(formData.get("customSkills") || "").trim(),
+      about: String(formData.get("about") || "").trim(),
+      projects: String(formData.get("projects") || "").trim(),
+      training: String(formData.get("training") || "").trim(),
+      workSamples: String(formData.get("workSamples") || "").trim(),
+      goals: String(formData.get("goals") || "").trim()
+    };
+  }
+
   function updateProfilePreview(profile) {
     if (!profilePreview) return;
 
@@ -105,29 +123,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
     profilePreview.append(avatar, name, headline);
 
-    if (profile.skills && profile.skills.length) {
-      const tagList = document.createElement("div");
-      tagList.className = "tag-list";
-      profile.skills.forEach((skill) => {
-        const tag = document.createElement("span");
-        tag.className = "tag tag--purple";
-        tag.textContent = skill;
-        tagList.append(tag);
-      });
-      profilePreview.append(tagList);
+    if (profile.location) {
+      const location = document.createElement("p");
+      location.className = "help-text";
+      location.textContent = profile.location;
+      profilePreview.append(location);
     }
 
-    if (profile.goals) {
-      const goals = document.createElement("p");
-      goals.textContent = `Next: ${profile.goals}`;
-      profilePreview.append(goals);
+    function addPreviewSection(title, content, className = "") {
+      if (!content || (Array.isArray(content) && content.length === 0)) return;
+
+      const section = document.createElement("section");
+      section.className = `profile-preview-section ${className}`.trim();
+
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      section.append(heading);
+
+      if (Array.isArray(content)) {
+        const tags = document.createElement("div");
+        tags.className = "tag-list";
+        content.forEach((skill) => {
+          const tag = document.createElement("span");
+          tag.className = "tag tag--purple";
+          tag.textContent = skill;
+          tags.append(tag);
+        });
+        section.append(tags);
+      } else {
+        const text = document.createElement("p");
+        text.textContent = content;
+        section.append(text);
+      }
+
+      profilePreview.append(section);
+    }
+
+    const customSkills = (profile.customSkills || "")
+      .split(",")
+      .map((skill) => skill.trim())
+      .filter(Boolean);
+    const allSkills = [...new Set([...(profile.skills || []), ...customSkills])];
+
+    addPreviewSection("Skills", allSkills);
+    addPreviewSection("Experience", profile.about);
+
+    const evidence = document.createElement("div");
+    evidence.className = "preview-evidence-list";
+    profilePreview.append(evidence);
+
+    function addEvidence(title, content) {
+      if (!content) return;
+      const section = document.createElement("section");
+      section.className = "profile-preview-section";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const text = document.createElement("p");
+      text.textContent = content;
+      section.append(heading, text);
+      evidence.append(section);
+    }
+
+    addEvidence("Projects", profile.projects);
+    addEvidence("Certificates and training", profile.training);
+    addEvidence("Work samples", profile.workSamples);
+
+    if (!evidence.children.length) evidence.remove();
+    addPreviewSection("Career goals", profile.goals);
+
+    if (!allSkills.length && !profile.about && !profile.projects && !profile.training && !profile.workSamples && !profile.goals) {
+      const guidance = document.createElement("p");
+      guidance.className = "help-text";
+      guidance.textContent = "Your skills, evidence and goals will appear here as you add them.";
+      profilePreview.append(guidance);
     }
   }
 
   function fillProfileForm(profile) {
     if (!profileForm || !profile) return;
 
-    ["name", "location", "headline", "about", "projects", "training", "goals"].forEach((fieldName) => {
+    ["name", "location", "headline", "about", "projects", "training", "workSamples", "goals", "customSkills"].forEach((fieldName) => {
       const field = profileForm.elements.namedItem(fieldName);
       if (field) field.value = profile[fieldName] || "";
     });
@@ -144,20 +219,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedProfile = readProfileDraft();
     if (savedProfile) fillProfileForm(savedProfile);
 
+    profileForm.addEventListener("input", () => {
+      updateProfilePreview(collectProfile());
+    });
+    profileForm.addEventListener("change", () => {
+      updateProfilePreview(collectProfile());
+    });
+
     profileForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const formData = new FormData(profileForm);
-      const profile = {
-        name: String(formData.get("name") || "").trim(),
-        location: String(formData.get("location") || "").trim(),
-        headline: String(formData.get("headline") || "").trim(),
-        skills: formData.getAll("skills").map((skill) => String(skill)),
-        about: String(formData.get("about") || "").trim(),
-        projects: String(formData.get("projects") || "").trim(),
-        training: String(formData.get("training") || "").trim(),
-        goals: String(formData.get("goals") || "").trim()
-      };
+      const profile = collectProfile();
 
       try {
         localStorage.setItem(profileStorageKey, JSON.stringify(profile));
