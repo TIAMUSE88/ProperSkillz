@@ -1307,3 +1307,309 @@ fieldset {
   }
   .passport-details { gap: 10px; }
 }
+
+/* Subtle, accessible polish for the existing Proper Skills pages. */
+:root {
+  --st-paper: #FAF9F6;
+  --st-white: #FFFFFF;
+  --st-ink: #171717;
+  --st-ink-soft: #20283F;
+  --st-muted: #505769;
+  --st-faint: #62697A;
+  --st-hair: #D6D6D6;
+  --st-tangerine: #56328C;
+  --st-tangerine-deep: #40236E;
+  --st-tangerine-text: #56328C;
+  --st-butter: #C8F36B;
+  --st-sky: #DDC3F5;
+  --st-sky-soft: #F1EAF8;
+  --st-sky-text: #56328C;
+  --st-mint: #C8F36B;
+  --st-mint-soft: #F3F7E8;
+  --st-mint-text: #35520C;
+  --st-display: Inter, Arial, sans-serif;
+  --st-sans: Inter, Arial, sans-serif;
+  --st-radius-sm: 6px;
+  --st-radius: 8px;
+  --st-radius-md: 12px;
+  --st-shadow: 0 8px 30px rgba(32, 40, 63, .06);
+  --st-shadow-lift: 0 10px 28px rgba(32, 40, 63, .1);
+  --st-shadow-press: 0 2px 8px rgba(32, 40, 63, .08);
+}
+
+:focus-visible {
+  outline: 3px solid #56328C;
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: rgba(250, 249, 246, .92);
+  border-bottom-color: rgba(32, 40, 63, .12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.brand { color: var(--st-navy); }
+.brand-mark {
+  background: var(--st-lavender);
+  border: 1px solid rgba(86, 50, 140, .24);
+}
+.nav-links a, .nav-actions a:not(.button) {
+  color: var(--st-navy);
+  transition: color .2s ease, background-color .2s ease;
+}
+.nav-links a:hover,
+.nav-actions a:not(.button):hover,
+.nav-links a[aria-current="page"] {
+  color: var(--st-deep-purple);
+  background: rgba(221, 195, 245, .62);
+}
+.menu-toggle {
+  color: var(--st-navy);
+  background: rgba(255, 255, 255, .8);
+}
+
+h1, h2, h3, h4 { color: var(--st-navy); }
+h1 { letter-spacing: -.055em; }
+.eyebrow, .section-kicker { color: var(--st-deep-purple); }
+.hero { padding-top: clamp(48px, 7vw, 84px); }
+.hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr);
+  gap: clamp(28px, 5vw, 64px);
+}
+.hero h1 {
+  max-width: 680px;
+  color: var(--st-navy);
+  font-size: clamp(44px, 6.4vw, 76px);
+  line-height: 1.02;
+}
+.lead { color: #343B4D; }
+
+.button {
+  min-height: 48px;
+  color: #FFFFFF;
+  background: var(--st-navy);
+  border: 1px solid var(--st-navy);
+  border-radius: 8px;
+  box-shadow: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.button:hover,
+.button--purple:hover {
+  color: #FFFFFF;
+  background: var(--st-deep-purple);
+  border-color: var(--st-deep-purple);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+.button:active {
+  color: #FFFFFF;
+  background: #151B2C;
+  transform: translateY(1px);
+}
+.button--purple {
+  color: #FFFFFF;
+  background: var(--st-deep-purple);
+  border-color: var(--st-deep-purple);
+}
+.button--light {
+  color: var(--st-navy);
+  background: var(--st-lavender);
+  border-color: transparent;
+}
+.button--light:hover {
+  color: var(--st-navy);
+  background: #CFB0EC;
+  border-color: transparent;
+}
+.button--lime {
+  color: var(--st-navy);
+  background: var(--st-lime);
+  border-color: var(--st-lime);
+}
+.button--quiet { color: var(--st-navy); }
+
+.passport-preview {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-top: 4px solid var(--st-deep-purple);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 12px 34px rgba(32, 40, 63, .09);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.passport-person,
+.passport-details,
+.passport-footer { border-color: rgba(32, 40, 63, .14); }
+.passport-person h2,
+.passport-block h3,
+.passport-evidence strong { color: var(--st-navy); }
+.passport-status,
+.share-indicator { color: #41495A; }
+.passport-status span { background: var(--st-lime); }
+.passport-avatar { background: var(--st-lavender); }
+.passport-tags span {
+  background: #F5F0FA;
+  border-color: #D7C5E7;
+}
+.passport-evidence {
+  background: var(--st-paper);
+  border-color: var(--st-hair);
+}
+
+.section--lavender,
+.page-intro--lavender,
+.preview-card { background: #F1EAF8; }
+.section--rose,
+.icon-box--rose { background: #F1EAF8; }
+.section--white,
+.card,
+.form-card,
+.signin-card,
+.opportunity { background: #FFFFFF; }
+.card,
+.form-card,
+.signin-card,
+.preview-card,
+.opportunity {
+  border-color: var(--st-hair);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.card { padding: 24px; }
+.card-link,
+.footer-links a { color: var(--st-deep-purple); }
+.card-link:hover,
+.footer-links a:hover { color: #40236E; }
+.icon-box {
+  color: var(--st-deep-purple);
+  background: #F1EAF8;
+  border-color: rgba(86, 50, 140, .18);
+  border-radius: 10px;
+}
+.icon-box--green,
+.tag--green { background: #F3F7E8; }
+.icon-box--yellow { background: #F7F4E7; }
+.callout {
+  background: #F1EAF8;
+  border-color: #D7C5E7;
+  border-radius: 14px;
+}
+.tag {
+  color: var(--st-navy);
+  background: #FAF9F6;
+  border-color: var(--st-hair);
+  border-radius: 6px;
+}
+.tag--purple {
+  color: var(--st-deep-purple);
+  background: #F1EAF8;
+  border-color: #D7C5E7;
+}
+.tag--green {
+  color: #35520C;
+  border-color: #D9E4B8;
+}
+
+.text-input,
+.select-input,
+.text-area {
+  min-height: 48px;
+  color: var(--st-ink);
+  background: #FFFFFF;
+  border-color: #B9BBC2;
+  border-radius: 8px;
+}
+.text-input:focus,
+.select-input:focus,
+.text-area:focus {
+  border-color: var(--st-deep-purple);
+  outline: 3px solid rgba(86, 50, 140, .2);
+}
+.filter-button {
+  color: var(--st-navy);
+  background: #FFFFFF;
+  border-color: var(--st-hair);
+  border-radius: 8px;
+}
+.filter-button:hover {
+  border-color: var(--st-deep-purple);
+  transform: translateY(-1px);
+}
+.filter-button[aria-pressed="true"] {
+  color: #FFFFFF;
+  background: var(--st-deep-purple);
+  border-color: var(--st-deep-purple);
+}
+fieldset { border-color: var(--st-hair); }
+legend { color: var(--st-navy); }
+.check-option {
+  color: var(--st-navy);
+  background: #FFFFFF;
+  border-color: var(--st-hair);
+}
+.check-option:has(input:checked) {
+  background: #F1EAF8;
+  border-color: var(--st-deep-purple);
+}
+.check-option input { accent-color: var(--st-deep-purple); }
+.notice {
+  color: var(--st-navy);
+  background: #F1EAF8;
+  border-left-color: var(--st-deep-purple);
+}
+.preview-card {
+  position: sticky;
+  border-color: #D7C5E7;
+}
+.person-card:first-child {
+  background: rgba(255, 255, 255, .78);
+  border-color: rgba(255, 255, 255, .82);
+  box-shadow: 0 8px 30px rgba(32, 40, 63, .06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.person-card .avatar {
+  background: var(--st-lavender) !important;
+  color: var(--st-navy);
+  border-color: rgba(86, 50, 140, .22);
+}
+.empty-state {
+  color: var(--st-navy);
+  border-color: var(--st-hair);
+  background: rgba(255, 255, 255, .72);
+}
+.site-footer {
+  background: #F1F0EC;
+  border-top-color: var(--st-hair);
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .passport-preview { max-width: none; }
+  .nav-actions .button { min-height: 42px; }
+  .hero-actions .button { min-height: 48px; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: var(--st-paper); }
+  .passport-preview,
+  .person-card:first-child { background: #FFFFFF; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .nav-links a,
+  .filter-button {
+    transition: none;
+  }
+}
