@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your private Proper Skills Passport, evidence and professional links.">
+  <title>My Workspace | Proper Skills</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
+      <div class="nav-links" id="main-links">
+        <a href="skills.html">Explore Skills</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="profiles.html">Explore Profiles</a>
+        <a href="workspace.html" aria-current="page">My Workspace</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-signin" href="signin.html">Sign In</a>
+        <a class="button button--small" href="create.html">Create Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro workspace-intro">
+      <div class="wrap">
+        <p class="eyebrow">YOUR WORKSPACE / PRIVATE BY DEFAULT</p>
+        <h1>Your skills, all in one place.</h1>
+        <p class="lead">Bring your profile, projects and proof of what you can do together in your Skills Passport.</p>
+      </div>
+    </section>
+
+    <div class="wrap workspace-layout" id="workspace-dashboard">
+      <aside class="workspace-sidebar" aria-label="Workspace sections">
+        <p class="workspace-side-title">My workspace</p>
+        <nav class="workspace-side-nav">
+          <a href="#overview" class="is-active">Overview</a>
+          <a href="#passport">My Skills Passport</a>
+          <a href="#skills">Skills</a>
+          <a href="#evidence-library">Projects &amp; Evidence</a>
+          <a href="#career-goals">Career Goals</a>
+          <a href="#external-profiles">External Profiles</a>
+          <a href="#settings">Settings</a>
+        </nav>
+        <div class="workspace-private-note">
+          <span aria-hidden="true">●</span>
+          Your workspace is private
+        </div>
+      </aside>
+
+      <div class="workspace-content">
+        <section class="workspace-section" id="overview" aria-labelledby="overview-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Overview</p>
+              <h2 id="overview-title">Your progress, at a glance.</h2>
+            </div>
+            <a class="button button--small" href="create.html">Edit profile</a>
+          </div>
+          <div class="workspace-stats">
+            <article class="workspace-stat workspace-stat--lavender">
+              <span class="workspace-stat-icon" aria-hidden="true">◎</span>
+              <span class="workspace-stat-label">Skills in your passport</span>
+              <strong id="workspace-skill-count">0</strong>
+            </article>
+            <article class="workspace-stat workspace-stat--blue">
+              <span class="workspace-stat-icon" aria-hidden="true">↗</span>
+              <span class="workspace-stat-label">Evidence items</span>
+              <strong id="workspace-evidence-count">0</strong>
+            </article>
+            <article class="workspace-stat workspace-stat--yellow">
+              <span class="workspace-stat-icon" aria-hidden="true">✳</span>
+              <span class="workspace-stat-label">Career directions</span>
+              <strong id="workspace-goal-count">0</strong>
+            </article>
+          </div>
+          <div class="workspace-welcome">
+            <div>
+              <h3 id="workspace-welcome-title">Start with what you can do.</h3>
+              <p>Your draft stays in this browser. Add a skill, attach evidence or set a direction for your next step.</p>
+            </div>
+            <a class="text-link" href="create.html">Continue your profile <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="workspace-section" id="passport" aria-labelledby="passport-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">My Skills Passport</p>
+              <h2 id="passport-title">A clear view of what you bring.</h2>
+            </div>
+            <a class="button button--light button--small" href="create.html">Edit details</a>
+          </div>
+          <article class="passport-workspace-card">
+            <div class="workspace-passport-head">
+              <div class="avatar" id="workspace-avatar" aria-hidden="true">PS</div>
+              <div class="workspace-passport-identity">
+                <h3 id="workspace-name">Your name</h3>
+                <p id="workspace-headline">Add a headline in your profile builder.</p>
+                <p class="workspace-location" id="workspace-location"></p>
+              </div>
+              <span class="private-badge">Private draft</span>
+            </div>
+            <div class="workspace-passport-grid">
+              <section class="passport-info-block">
+                <h4>Career goals</h4>
+                <div id="workspace-passport-goals"><p class="workspace-empty-copy">Your interests and next steps will appear here.</p></div>
+              </section>
+              <section class="passport-info-block">
+                <h4>Skills</h4>
+                <div class="tag-list" id="workspace-passport-skills"><span class="workspace-empty-copy">Add skills to get started.</span></div>
+              </section>
+              <section class="passport-info-block">
+                <h4>Experience</h4>
+                <div id="workspace-passport-experience"><p class="workspace-empty-copy">Add experience from work, study, volunteering or life.</p></div>
+              </section>
+              <section class="passport-info-block">
+                <h4>Qualifications and training</h4>
+                <div id="workspace-passport-qualifications"><p class="workspace-empty-copy">Courses and certificates you add will appear here.</p></div>
+              </section>
+              <section class="passport-info-block">
+                <h4>Projects</h4>
+                <div id="workspace-passport-projects"><p class="workspace-empty-copy">Your projects and work samples will appear here.</p></div>
+              </section>
+              <section class="passport-info-block">
+                <h4>References</h4>
+                <div id="workspace-passport-references"><p class="workspace-empty-copy">References can be included in your profile draft.</p></div>
+              </section>
+              <section class="passport-info-block passport-info-block--full">
+                <h4>Supporting evidence</h4>
+                <div class="workspace-mini-evidence" id="workspace-passport-evidence"><p class="workspace-empty-copy">Add a project, certificate or work sample to support your skills.</p></div>
+              </section>
+            </div>
+            <div class="workspace-share-row">
+              <div>
+                <strong>Public profile link</strong>
+                <p>Your profile remains private in this preview.</p>
+              </div>
+              <button class="button button--quiet button--small" type="button" disabled aria-describedby="workspace-publish-note">Sharing unavailable</button>
+            </div>
+            <p class="help-text" id="workspace-publish-note">Public sharing will be available once secure sign-in and persistent storage are in place.</p>
+          </article>
+        </section>
+
+        <section class="workspace-section" id="skills" aria-labelledby="workspace-skills-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Skills</p>
+              <h2 id="workspace-skills-title">Strengths you can show.</h2>
+            </div>
+            <a class="text-link" href="create.html">Manage skills <span aria-hidden="true">→</span></a>
+          </div>
+          <article class="workspace-panel">
+            <div class="tag-list workspace-skill-tags" id="workspace-skills-list">
+              <p class="workspace-empty-copy">Your chosen and custom skills will appear here with their optional levels.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace-section" id="evidence-library" aria-labelledby="evidence-library-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Projects &amp; Evidence</p>
+              <h2 id="evidence-library-title">Your Evidence Library.</h2>
+              <p class="workspace-section-intro">Add a project, certificate, coursework or work sample. New evidence is private unless you choose otherwise.</p>
+            </div>
+          </div>
+
+          <div class="evidence-library-layout">
+            <section class="workspace-panel evidence-editor" aria-labelledby="evidence-editor-title">
+              <div class="evidence-editor-heading">
+                <div>
+                  <h3 id="evidence-editor-title">Add evidence</h3>
+                  <p class="help-text">Links must begin with https:// or http://. Files stay in this browser draft.</p>
+                </div>
+              </div>
+              <form id="workspace-evidence-form" class="workspace-form">
+                <input type="hidden" id="workspace-evidence-id">
+                <div class="field">
+                  <label for="workspace-evidence-title">Title</label>
+                  <input class="text-input" id="workspace-evidence-title" maxlength="100" required placeholder="For example, Community website project">
+                </div>
+                <div class="field">
+                  <label for="workspace-evidence-description">Description</label>
+                  <textarea class="text-area" id="workspace-evidence-description" maxlength="400" placeholder="What does this show, and what did you contribute?"></textarea>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="workspace-evidence-kind">Evidence type</label>
+                    <select class="select-input" id="workspace-evidence-kind">
+                      <option>Project</option><option>GitHub repository</option><option>Portfolio website</option><option>Certificate</option><option>Coursework</option><option>Image</option><option>PDF</option><option>Document</option><option>Work sample</option><option>Other link</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="workspace-evidence-date">Completion date (optional)</label>
+                    <input class="text-input" id="workspace-evidence-date" type="date">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="workspace-evidence-skills">Related skills</label>
+                  <input class="text-input" id="workspace-evidence-skills" maxlength="180" placeholder="For example, communication, planning">
+                  <small>Separate skills with commas.</small>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="workspace-evidence-link">Project or evidence link (optional)</label>
+                    <input class="text-input" id="workspace-evidence-link" type="url" inputmode="url" placeholder="https://">
+                  </div>
+                  <div class="field">
+                    <label for="workspace-evidence-file">Attach a file (optional)</label>
+                    <input class="text-input evidence-file" id="workspace-evidence-file" type="file" accept="image/*,.pdf,.doc,.docx,.txt,.ppt,.pptx">
+                    <small>Images, PDFs, documents and work samples. Maximum 1.5 MB.</small>
+                  </div>
+                </div>
+                <label class="check-option workspace-public-choice">
+                  <input id="workspace-evidence-public" type="checkbox">
+                  <span>Mark this evidence for public sharing when publishing is available</span>
+                </label>
+                <p class="workspace-evidence-form-status help-text" id="workspace-evidence-form-status" aria-live="polite"></p>
+                <div class="form-actions">
+                  <button class="button" type="submit" id="workspace-evidence-save">Add evidence</button>
+                  <button class="button button--light" type="button" id="workspace-evidence-cancel" hidden>Cancel edit</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="workspace-panel evidence-list-panel" aria-labelledby="evidence-list-title">
+              <div class="evidence-list-heading">
+                <div>
+                  <h3 id="evidence-list-title">Saved evidence</h3>
+                  <p class="help-text" id="workspace-evidence-list-count">No items yet</p>
+                </div>
+                <label class="evidence-filter-label" for="workspace-evidence-filter">Organise</label>
+                <select class="select-input" id="workspace-evidence-filter">
+                  <option value="all">All types</option>
+                  <option>Project</option><option>GitHub repository</option><option>Portfolio website</option><option>Certificate</option><option>Coursework</option><option>Image</option><option>PDF</option><option>Document</option><option>Work sample</option><option>Other link</option>
+                </select>
+              </div>
+              <div class="workspace-evidence-list" id="workspace-evidence-list">
+                <div class="workspace-empty-state">
+                  <span class="workspace-empty-icon" aria-hidden="true">↗</span>
+                  <h4>Your evidence goes here.</h4>
+                  <p>Add a link or attach a file to start building a useful library.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-section" id="career-goals" aria-labelledby="workspace-career-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Career Goals</p>
+              <h2 id="workspace-career-title">A direction, not a deadline.</h2>
+            </div>
+            <a class="text-link" href="create.html">Edit career goals <span aria-hidden="true">→</span></a>
+          </div>
+          <article class="workspace-panel">
+            <div class="workspace-goals-grid">
+              <div><h3>Industries</h3><div id="workspace-industries" class="tag-list"><span class="workspace-empty-copy">Choose industries that interest you.</span></div></div>
+              <div><h3>Career interests</h3><div id="workspace-interests" class="tag-list"><span class="workspace-empty-copy">Add interests in your profile builder.</span></div></div>
+              <div><h3>Roles you are working towards</h3><div id="workspace-roles" class="tag-list"><span class="workspace-empty-copy">Your target roles will appear here.</span></div></div>
+              <div><h3>Opportunity types</h3><div id="workspace-opportunities" class="tag-list"><span class="workspace-empty-copy">Choose opportunities that suit your next step.</span></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace-section" id="external-profiles" aria-labelledby="external-profiles-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">External Profiles</p>
+              <h2 id="external-profiles-title">Bring your other work into view.</h2>
+              <p class="workspace-section-intro">Add public profile or portfolio links. Proper Skills never asks for your account passwords.</p>
+            </div>
+          </div>
+          <div class="external-profile-layout">
+            <form id="external-profile-form" class="workspace-panel workspace-form">
+              <h3>Add a profile link</h3>
+              <div class="field">
+                <label for="external-platform">Platform</label>
+                <select class="select-input" id="external-platform">
+                  <option>GitHub</option><option>LinkedIn</option><option>Behance</option><option>Figma</option><option>YouTube</option><option>Portfolio website</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field" id="custom-platform-field" hidden>
+                <label for="external-custom-platform">Platform name</label>
+                <input class="text-input" id="external-custom-platform" maxlength="50" placeholder="For example, personal website">
+              </div>
+              <div class="field">
+                <label for="external-profile-url">Profile or project URL</label>
+                <input class="text-input" id="external-profile-url" type="url" inputmode="url" required placeholder="https://">
+              </div>
+              <p class="workspace-external-status help-text" id="workspace-external-status" aria-live="polite"></p>
+              <button class="button" type="submit">Add link</button>
+            </form>
+            <section class="workspace-panel" aria-label="Your external profile links">
+              <div id="workspace-external-list" class="external-profile-list">
+                <div class="workspace-empty-state">
+                  <span class="workspace-empty-icon" aria-hidden="true">↗</span>
+                  <h4>No profile links yet.</h4>
+                  <p>Add a public profile, portfolio or project link when you are ready.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-section" id="settings" aria-labelledby="workspace-settings-title">
+          <div class="workspace-heading">
+            <div>
+              <p class="section-kicker">Settings</p>
+              <h2 id="workspace-settings-title">Your draft, your choice.</h2>
+            </div>
+          </div>
+          <article class="workspace-panel settings-panel">
+            <div>
+              <h3>Draft storage</h3>
+              <p>Your profile and evidence are saved in this browser only. They are private and are not sent to employers or training providers.</p>
+            </div>
+            <span class="private-badge">Private by default</span>
+          </article>
+          <p class="help-text workspace-settings-note">Do not add sensitive personal information. Secure publishing and public profile links are not available in this preview.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
+      <div class="footer-links"><a href="skills.html">Explore Skills</a><a href="profiles.html">Explore Profiles</a><a href="signin.html">Sign In</a></div>
+    </div>
+  </footer>
+</body>
+</html>
