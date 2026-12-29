@@ -1995,3 +1995,155 @@ legend { color: var(--st-navy); }
     padding: 16px 12px;
   }
 }
+
+/* Audience wordmarks for the homepage partner-style strip. */
+.logo-strip {
+  padding: clamp(38px, 5vw, 56px) 0;
+  border-bottom: 1px solid var(--st-hair);
+  background: var(--st-paper);
+}
+
+.logo-strip-head {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.logo-strip-head .section-kicker {
+  margin-bottom: 8px;
+}
+
+.logo-strip-head h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.logo-strip-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.logo-wordmark {
+  display: flex;
+  min-width: 0;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(86, 50, 140, .14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--st-navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.logo-symbol {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--st-sky-soft);
+  color: var(--st-deep-purple);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.logo-wordmark:nth-child(2) .logo-symbol {
+  background: var(--st-mint-soft);
+}
+
+.logo-wordmark:nth-child(3) .logo-symbol {
+  background: #F7F4E7;
+}
+
+.logo-wordmark:nth-child(4) .logo-symbol {
+  background: #EEF2F8;
+}
+
+@media (max-width: 900px) {
+  .logo-strip-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-strip-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Logo-style partner names, clearly presented as illustrative examples. */
+.logo-strip-head .partner-note {
+  margin: 10px 0 0;
+  color: var(--st-muted);
+  font-size: 13px;
+}
+
+.logo-wordmark {
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.partner-name {
+  color: var(--st-navy);
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.partner-name strong {
+  font-weight: 800;
+}
+
+.partner-name--northstar {
+  letter-spacing: -.055em;
+}
+
+.partner-name--opendoor {
+  letter-spacing: -.06em;
+}
+
+.partner-name--makers {
+  letter-spacing: -.05em;
+}
+
+.partner-name--goodwork {
+  letter-spacing: -.055em;
+}
+
+.partner-symbol--northstar {
+  color: var(--st-deep-purple);
+  background: var(--st-lavender);
+  font-size: 20px;
+}
+
+.partner-symbol--opendoor {
+  color: #FFFFFF;
+  background: var(--st-navy);
+  font-size: 11px;
+  letter-spacing: -.06em;
+}
+
+.partner-symbol--makers {
+  color: var(--st-navy);
+  background: var(--st-lime);
+  font-size: 11px;
+  letter-spacing: -.06em;
+}
+
+.partner-symbol--goodwork {
+  color: var(--st-deep-purple);
+  background: #EAF0FA;
+  font-size: 11px;
+  letter-spacing: -.06em;
+}
+
+/* So these words can be read */
+.form-actions button.button.button--quiet { color: #ffffff !important; -webkit-text-fill-color: currentColor; }
