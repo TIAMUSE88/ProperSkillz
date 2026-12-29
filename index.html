@@ -7,244 +7,204 @@
   <title>Proper Skills | Your skills deserve to be seen</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;900&family=Onest:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
-<style data-hover-tints>
-[data-hover-tint="darker"]:hover { background-image: linear-gradient(hwb(0 0% 100% / .12), hwb(0 0% 100% / .12)) !important }
-[data-hover-tint="lighter"]:hover { background-image: linear-gradient(hwb(0 100% 0% / .2), hwb(0 100% 0% / .2)) !important }
-</style>
-<script src="dali-motion.js"></script>
 </head>
-<body data-motion-page="soft">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="wrap nav-row" aria-label="Main navigation">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-links">Menu</button>
-      <div class="nav-links" id="main-links">
-        <a href="skills.html">Explore Skills</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="profiles.html">Explore Profiles</a>
-      </div>
-      <div class="nav-actions">
-        <a class="nav-signin" href="signin.html">Sign In</a>
-        <a class="button button--small" href="create.html">Create Profile</a>
-      </div>
+<body>
+  <a class="pf-skip" href="#main">Skip to the page</a>
+
+  <header class="pf-head">
+    <a class="pf-logo" href="index.html"><span class="ps-mark" aria-hidden="true">PS</span>Proper Skills<sup>™</sup></a>
+    <button class="pf-menu" type="button" data-menu aria-expanded="false" aria-controls="main-nav"><span>Menu</span></button>
+    <nav class="pf-nav" id="main-nav" data-nav aria-label="Main navigation">
+      <a href="skills.html">Explore Skills</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="profiles.html">Explore Profiles</a>
     </nav>
+    <div class="pf-head__actions">
+      <a href="signin.html">Sign In</a>
+      <a class="pf-btn pf-btn--ps" href="create.html">Create Profile</a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">PROPER SKILLS / BUILT FOR WHAT'S NEXT</p>
-          <h1>Show what you're actually good at.</h1>
-          <p class="lead" style="font-size: 15px">Build a digital Skills Passport that brings together your skills, projects, qualifications and practical experience. Create a shareable profile that demonstrates what you can do.</p>
-          <p class="hero-note" style="font-size: 16px">For school leavers aged 16+, apprentices, students, career changers and self-taught learners across every industry. No waffle. Just proof.</p>
-          <div class="hero-actions">
-            <a class="button" href="create.html">Create Profile <span aria-hidden="true">→</span></a>
-            <a class="button button--light" href="skills.html">Explore skills</a>
-          </div>
+    <section class="pf-hero ps-hero">
+      <div class="pf-hero__t">
+        <p class="ps-eyebrow">PROPER SKILLS / BUILT FOR WHAT'S NEXT</p>
+        <h1>Show what you're actually good at.</h1>
+        <p>Build a digital Skills Passport that brings together your skills, projects, qualifications and practical experience. Create a shareable profile that demonstrates what you can do.</p>
+        <p>For school leavers aged 16+, apprentices, students, career changers and self-taught learners across every industry. No waffle. Just proof.</p>
+        <div class="pf-hero__buy">
+          <a class="pf-btn pf-btn--ps" href="create.html">Create Profile <span aria-hidden="true">→</span></a>
+          <a class="pf-link" href="skills.html">Explore skills</a>
         </div>
-        <article class="passport-preview" aria-label="Example Proper Skills Passport for Jordan Lee">
-          <div class="passport-topline">
-            <span class="passport-label">PROPER SKILLS PASSPORT</span>
-            <span class="passport-status"><span aria-hidden="true"></span> Example profile</span>
-          </div>
-          <div class="passport-person">
-            <div class="passport-avatar" aria-hidden="true">JL</div>
+      </div>
+
+      <article class="pf-live ps-planner" aria-label="An open, ready-to-use weekly Skills Passport planner preview">
+        <div class="pf-sheet ps-planner__sheet">
+          <div class="ps-planner__top">
             <div>
-              <h2>Jordan Lee</h2>
-              <p>Junior digital support · London</p>
+              <span class="ps-planner__label">PROPER SKILLS PASSPORT</span>
+              <h2>Make it count.</h2>
             </div>
+            <span class="ps-planner__month">YOUR NEXT STEP</span>
           </div>
-          <section class="passport-block">
-            <h3>Career goal</h3>
-            <p>Build a career helping people use technology with confidence.</p>
-          </section>
-          <section class="passport-block">
-            <h3>Skills</h3>
-            <div class="passport-tags">
-              <span>Problem solving</span><span>Communication</span><span>Digital skills</span>
-            </div>
-          </section>
-          <div class="passport-details">
-            <section class="passport-block">
-              <h3>Projects</h3>
-              <p>Created a simple website for a local community group.</p>
-            </section>
-            <section class="passport-block">
-              <h3>Qualifications</h3>
-              <p>Level 2 Digital Skills · 2025</p>
-            </section>
+          <p class="ps-planner__intro">A place for what you can do, what you have done and where you want to go.</p>
+          <div class="ps-planner__rule"></div>
+
+          <div class="ps-planner__week" aria-label="A week of skills and evidence">
+            <div class="ps-planner__day"><b>MON</b><strong>Skills</strong><span>Communication</span><i class="ps-planner__dot ps-planner__dot--tomato"></i></div>
+            <div class="ps-planner__day"><b>TUE</b><strong>Practice</strong><span>Digital tools</span><i class="ps-planner__dot ps-planner__dot--sun"></i></div>
+            <div class="ps-planner__day"><b>WED</b><strong>Project</strong><span>Community website</span><i class="ps-planner__dot ps-planner__dot--sky"></i></div>
+            <div class="ps-planner__day"><b>THU</b><strong>Learn</strong><span>Level 2 digital skills</span><i class="ps-planner__dot ps-planner__dot--pink"></i></div>
+            <div class="ps-planner__day"><b>FRI</b><strong>Next step</strong><span>Digital support</span><i class="ps-planner__dot ps-planner__dot--leaf"></i></div>
           </div>
-          <div class="passport-evidence">
-            <span class="evidence-mark" aria-hidden="true">✓</span>
-            <p><strong>Supporting evidence</strong><br>Project sample and course certificate</p>
+
+          <div class="ps-planner__rule"></div>
+          <div class="ps-planner__bottom">
+            <div><span class="ps-planner__label">THIS WEEK</span><strong>Show your work.</strong></div>
+            <div class="ps-planner__note"><span aria-hidden="true">✳</span><span>Project sample<br>Course certificate</span></div>
           </div>
-          <div class="passport-footer">
-            <span>Skills. Projects. Progress.</span>
-            <span class="share-indicator">Shareable profile</span>
-          </div>
+          <div class="ps-planner__foot"><span>Skills. Projects. Progress.</span><span>One clear picture of you.</span></div>
+        </div>
+        <div class="ps-planner__tabs" aria-hidden="true"><span>Skills</span><span>Projects</span><span>Goals</span></div>
+      </article>
+    </section>
+
+    <section class="pf-sec pf-sec--first">
+      <div class="pf-top">
+        <div>
+          <p class="ps-eyebrow">A GOOD PLACE TO BEGIN</p>
+          <h2>Make your next step feel possible.</h2>
+        </div>
+        <p class="ps-kicker">Your experience counts, whether it came from a classroom, a first job, a personal project or figuring things out for yourself.</p>
+      </div>
+      <div class="pf-grid">
+        <article class="pf-card ps-step">
+          <div class="ps-step-number">01</div>
+          <h3>Create your profile</h3>
+          <p>Bring your skills, experience, work samples, training and goals together in one clear profile.</p>
+          <a class="pf-link" href="create.html">Start your profile →</a>
+        </article>
+        <article class="pf-card ps-step">
+          <div class="ps-step-number">02</div>
+          <h3>Find your next step</h3>
+          <p>Explore careers, learning routes and opportunities that connect with your strengths and interests.</p>
+          <a class="pf-link" href="skills.html">Explore routes →</a>
+        </article>
+        <article class="pf-card ps-step">
+          <div class="ps-step-number">03</div>
+          <h3>Meet people and opportunity</h3>
+          <p>Help employers and training providers see the person behind the job title or qualification.</p>
+          <a class="pf-link" href="profiles.html">Browse profiles →</a>
         </article>
       </div>
     </section>
 
-    <section class="section section--white">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">A good place to begin</span>
-          <h2>Make your next step feel possible.</h2>
-          <p style="font-size: 16px">Your experience counts, whether it came from a classroom, a first job, a personal project or figuring things out for yourself.</p>
-        </div>
-        <div class="grid grid--3">
-          <article class="card">
-            <div class="icon-box icon-box--rose" aria-hidden="true">01</div>
-            <h3>Create your profile</h3>
-            <p>Bring your skills, experience, work samples, training and goals together in one clear profile.</p>
-            <a class="card-link" href="create.html" style="color: #56328c; background-color: transparent" data-hover-tint="darker">Start your profile <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">02</div>
-            <h3>Find your next step</h3>
-            <p>Explore careers, learning routes and opportunities that connect with your strengths and interests.</p>
-            <a class="card-link" href="skills.html">Explore routes <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card">
-            <div class="icon-box icon-box--green" aria-hidden="true">03</div>
-            <h3>Meet people and opportunity</h3>
-            <p>Help employers and training providers see the person behind the job title or qualification.</p>
-            <a class="card-link" href="profiles.html">Browse profiles <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--lavender" id="how-it-works">
-      <div class="wrap">
-        <div class="section-head section-head--center">
-          <span class="section-kicker">How it works</span>
+    <section class="pf-clock" id="how-it-works">
+      <div class="pf-top">
+        <div>
+          <p class="ps-eyebrow">HOW IT WORKS</p>
           <h2>Build your profile. Back it with evidence.</h2>
-          <p style="font-size: 16px">Turn what you can do into a clear, useful record of your experience and next steps.</p>
+          <p>Turn what you can do into a clear, useful record of your experience and next steps.</p>
         </div>
-        <div class="grid grid--3 steps">
-          <article class="card step-card">
-            <div class="step-number">1</div>
-            <h3>Create your Skills Passport.</h3>
-            <p style="font-size: 15px">Bring your skills, practical experience and career goals together in one professional profile.</p>
-          </article>
-          <article class="card step-card">
-            <div class="step-number">2</div>
-            <h3>Upload supporting evidence.</h3>
-            <p style="font-size: 15px">Back up your skills with projects, work samples, qualifications and training.</p>
-          </article>
-          <article class="card step-card">
-            <div class="step-number">3</div>
-            <h3>Share your capabilities.</h3>
-            <p style="font-size: 15px">Give employers and training providers a clearer view of what you can do and where you want to go.</p>
-          </article>
-        </div>
+      </div>
+      <ol>
+        <li><b>01</b><h3>Create your Skills Passport.</h3><p>Bring your skills, practical experience and career goals together in one professional profile.</p></li>
+        <li><b>02</b><h3>Upload supporting evidence.</h3><p>Back up your skills with projects, work samples, qualifications and training.</p></li>
+        <li><b>03</b><h3>Share your capabilities.</h3><p>Give employers and training providers a clearer view of what you can do and where you want to go.</p></li>
+      </ol>
+      <a class="pf-link" href="create.html">Create your Skills Passport</a>
+    </section>
+
+    <section class="ps-logo-strip" aria-labelledby="partner-title">
+      <div class="ps-logo-strip__head">
+        <p class="ps-eyebrow">PARTNER LOGOS</p>
+        <h2 id="partner-title">Better routes are built together.</h2>
+        <p>Illustrative partner names</p>
+      </div>
+      <div class="ps-logo-list" aria-label="Illustrative partner names">
+        <div class="ps-logo"><span class="ps-logo__symbol" aria-hidden="true">✦</span><span>northstar <small>learning</small></span></div>
+        <div class="ps-logo"><span class="ps-logo__symbol" aria-hidden="true">OD</span><span>open door <small>careers</small></span></div>
+        <div class="ps-logo"><span class="ps-logo__symbol" aria-hidden="true">MY</span><span>makers <small>yard</small></span></div>
+        <div class="ps-logo"><span class="ps-logo__symbol" aria-hidden="true">GW</span><span>goodwork <small>london</small></span></div>
       </div>
     </section>
 
-    <section class="logo-strip" aria-labelledby="logo-strip-title">
-      <div class="wrap">
-        <div class="logo-strip-head">
-          <span class="section-kicker">Partner logos</span>
-          <h2 id="logo-strip-title">Better routes are built together.</h2>
-          <p class="partner-note">Illustrative partner names</p>
-        </div>
-        <div class="logo-strip-list" aria-label="Illustrative partner names">
-          <div class="logo-wordmark" aria-label="Northstar Learning">
-            <span class="logo-symbol partner-symbol--northstar" aria-hidden="true">✦</span>
-            <span class="partner-name partner-name--northstar">northstar <strong>learning</strong></span>
-          </div>
-          <div class="logo-wordmark" aria-label="Open Door Careers">
-            <span class="logo-symbol partner-symbol--opendoor" aria-hidden="true">OD</span>
-            <span class="partner-name partner-name--opendoor">open door <strong>careers</strong></span>
-          </div>
-          <div class="logo-wordmark" aria-label="Makers Yard">
-            <span class="logo-symbol partner-symbol--makers" aria-hidden="true">MY</span>
-            <span class="partner-name partner-name--makers"><strong>makers</strong> yard</span>
-          </div>
-          <div class="logo-wordmark" aria-label="Goodwork London">
-            <span class="logo-symbol partner-symbol--goodwork" aria-hidden="true">GW</span>
-            <span class="partner-name partner-name--goodwork">goodwork <strong>london</strong></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-kicker">Explore skills</span>
+    <section class="pf-sec">
+      <div class="pf-top">
+        <div>
+          <p class="ps-eyebrow">EXPLORE SKILLS</p>
           <h2>There is more than one way to be skilled.</h2>
-          <p style="font-size: 16px">See practical strengths, people skills and creative know-how, then explore the pathways where they can take you.</p>
         </div>
-        <div class="grid grid--3">
-          <article class="card">
-            <div class="icon-box icon-box--green" aria-hidden="true">✳</div>
-            <h3>Digital and data</h3>
-            <p>Build, test, organise and make sense of digital tools and information.</p>
-            <div class="tag-list"><span class="tag tag--green">Digital skills</span><span class="tag">Problem solving</span></div>
-          </article>
-          <article class="card">
-            <div class="icon-box icon-box--rose" aria-hidden="true">✳</div>
-            <h3>Creative and communication</h3>
-            <p>Share ideas, make useful things and bring people along with you.</p>
-            <div class="tag-list"><span class="tag tag--purple">Creative thinking</span><span class="tag">Teamwork</span></div>
-          </article>
-          <article class="card">
-            <div class="icon-box icon-box--yellow" aria-hidden="true">✳</div>
-            <h3>Hands-on and practical</h3>
-            <p>Plan, repair, build and keep the details moving in the real world.</p>
-            <div class="tag-list"><span class="tag">Practical skills</span><span class="tag tag--green">Organisation</span></div>
-          </article>
-        </div>
-        <p style="margin-top:24px"><a class="button button--purple" href="skills.html">Browse skills and pathways <span aria-hidden="true">→</span></a></p>
+        <p class="ps-kicker">See practical strengths, people skills and creative know-how, then explore the pathways where they can take you.</p>
       </div>
+      <div class="pf-grid">
+        <article class="pf-card">
+          <span class="ps-step-number">✳</span>
+          <h3>Digital and data</h3>
+          <p>Build, test, organise and make sense of digital tools and information.</p>
+          <div class="ps-tag-list"><span class="ps-tag ps-tag--mint">Digital skills</span><span class="ps-tag">Problem solving</span></div>
+        </article>
+        <article class="pf-card">
+          <span class="ps-step-number">✳</span>
+          <h3>Creative and communication</h3>
+          <p>Share ideas, make useful things and bring people along with you.</p>
+          <div class="ps-tag-list"><span class="ps-tag ps-tag--pink">Creative thinking</span><span class="ps-tag">Teamwork</span></div>
+        </article>
+        <article class="pf-card">
+          <span class="ps-step-number">✳</span>
+          <h3>Hands-on and practical</h3>
+          <p>Plan, repair, build and keep the details moving in the real world.</p>
+          <div class="ps-tag-list"><span class="ps-tag ps-tag--yellow">Practical skills</span><span class="ps-tag ps-tag--mint">Organisation</span></div>
+        </article>
+      </div>
+      <p style="margin-top:26px"><a class="pf-btn pf-btn--ps" href="skills.html">Browse skills and pathways →</a></p>
     </section>
 
-    <section class="section section--white">
-      <div class="wrap grid grid--2" style="align-items:center">
-        <div class="section-head" style="margin:0">
-          <span class="section-kicker">For employers and providers</span>
+    <section class="pf-sec pf-sec--paper">
+      <div class="pf-desk">
+        <div class="pf-desk__t">
+          <p class="ps-eyebrow">FOR EMPLOYERS AND PROVIDERS</p>
           <h2>Discover talent beyond the CV.</h2>
-          <p style="font-size: 16px">Explore evidence-based profiles that bring skills, projects, qualifications and practical experience into view. Discover emerging talent across London and beyond.</p>
+          <p>Explore evidence-based profiles that bring skills, projects, qualifications and practical experience into view. Discover emerging talent across London and beyond.</p>
         </div>
-        <div class="card">
+        <div class="pf-card">
           <h3>See capability in context</h3>
-          <p style="font-size: 15px">Review people’s strengths, project work and goals to find potential that a CV alone might miss.</p>
-          <div class="tag-list"><span class="tag tag--purple">Employers</span><span class="tag tag--green">Training providers</span><span class="tag">Community</span></div>
-          <a class="card-link" href="profiles.html">Explore people and strengths <span aria-hidden="true">→</span></a>
+          <p>Review people’s strengths, project work and goals to find potential that a CV alone might miss.</p>
+          <div class="ps-tag-list"><span class="ps-tag ps-tag--pink">Employers</span><span class="ps-tag ps-tag--mint">Training providers</span><span class="ps-tag">Community</span></div>
+          <a class="pf-link" href="profiles.html">Explore people and strengths →</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="callout">
-          <div>
-            <span class="section-kicker">Built for what's next</span>
-            <h2>Turn your skills into something employers can see.</h2>
-            <p style="font-size: 15px">Bring your strengths, evidence and next-step goals together in a shareable Skills Passport.</p>
-          </div>
-          <div class="callout-actions">
-            <a class="button" href="create.html">Create Profile</a>
-            <a class="button button--light" href="skills.html">Explore skills</a>
-          </div>
+    <section class="pf-sec">
+      <div class="ps-callout">
+        <div>
+          <p class="ps-eyebrow">BUILT FOR WHAT'S NEXT</p>
+          <h2>Turn your skills into something employers can see.</h2>
+          <p>Bring your strengths, evidence and next-step goals together in a shareable Skills Passport.</p>
+        </div>
+        <div class="ps-callout__actions">
+          <a class="pf-btn pf-btn--ps" href="create.html">Create Profile</a>
+          <a class="pf-btn pf-btn--quiet" href="skills.html">Explore skills</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p><strong>Proper Skills™</strong> · London-born, built for what's next.</p>
-      <div class="footer-links"><a href="skills.html">Explore Skills</a><a href="profiles.html">Explore Profiles</a><a href="signin.html">Sign In</a></div>
+  <footer class="pf-foot">
+    <div class="pf-foot__in">
+      <div><h3>Proper Skills™</h3><p>London-born, built for what's next.</p></div>
+      <nav class="ps-footer-links" aria-label="Footer navigation">
+        <a href="skills.html">Explore Skills</a>
+        <a href="profiles.html">Explore Profiles</a>
+        <a href="signin.html">Sign In</a>
+      </nav>
     </div>
+    <div class="pf-foot__word" aria-hidden="true"><span style="--c:var(--ps-bubblegum)">P</span><span style="--c:var(--ps-violet)">r</span><span style="--c:var(--ps-mint)">o</span><span style="--c:var(--ps-yellow)">p</span><span style="--c:var(--ps-bubblegum)">e</span><span style="--c:var(--ps-violet)">r</span></div>
+    <p class="pf-foot__end"><span>Skills. Projects. Progress.</span><span>Proper Skills™</span></p>
   </footer>
 </body>
 </html>

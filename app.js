@@ -1,14 +1,24 @@
-// Keep interactions small and usable without a server.
+// Small page interactions, including local profile drafts and the live preview.
 document.addEventListener("DOMContentLoaded", () => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const menu = document.getElementById("main-links");
+  const menuButton = document.querySelector("[data-menu]");
+  const menu = document.querySelector("[data-nav]");
 
   if (menuButton && menu) {
     menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menu.classList.toggle("is-open", !isOpen);
-      menuButton.textContent = isOpen ? "Menu" : "Close";
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      menu.classList.toggle("is-open", !open);
+      const label = menuButton.querySelector("span");
+      if (label) label.textContent = open ? "Menu" : "Close";
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        menuButton.setAttribute("aria-expanded", "false");
+        menu.classList.remove("is-open");
+        const label = menuButton.querySelector("span");
+        if (label) label.textContent = "Menu";
+        menuButton.focus();
+      }
     });
   }
 
@@ -21,17 +31,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function filterSkills() {
     if (!skillCards.length) return;
     const query = (skillSearch?.value || "").trim().toLowerCase();
-    let visibleCount = 0;
+    let count = 0;
     skillCards.forEach((card) => {
       const matchesText = (card.dataset.search || card.textContent).toLowerCase().includes(query);
       const matchesCategory = selectedSkillCategory === "all" || card.dataset.category === selectedSkillCategory;
       card.hidden = !(matchesText && matchesCategory);
-      if (!card.hidden) visibleCount += 1;
+      if (!card.hidden) count += 1;
     });
-    if (skillEmpty) skillEmpty.hidden = visibleCount !== 0;
+    if (skillEmpty) skillEmpty.hidden = count !== 0;
   }
 
-  if (skillSearch) skillSearch.addEventListener("input", filterSkills);
+  skillSearch?.addEventListener("input", filterSkills);
   skillFilterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       selectedSkillCategory = button.dataset.skillFilter || "all";
@@ -43,16 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const profileSearch = document.getElementById("profile-search");
   const profileCards = [...document.querySelectorAll(".person-card")];
   const profileEmpty = document.getElementById("profiles-empty");
-
   if (profileSearch && profileCards.length) {
     profileSearch.addEventListener("input", () => {
       const query = profileSearch.value.trim().toLowerCase();
-      let visibleCount = 0;
+      let count = 0;
       profileCards.forEach((card) => {
         card.hidden = !(card.dataset.search || card.textContent).toLowerCase().includes(query);
-        if (!card.hidden) visibleCount += 1;
+        if (!card.hidden) count += 1;
       });
-      if (profileEmpty) profileEmpty.hidden = visibleCount !== 0;
+      if (profileEmpty) profileEmpty.hidden = count !== 0;
     });
   }
 
@@ -69,11 +78,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const skillSearchEmpty = document.getElementById("skill-search-empty");
   const progress = document.getElementById("profile-progress");
   const progressValue = document.getElementById("completion-value");
-  const profileStorageKey = "proper-skills-profile-draft";
+  const storageKey = "proper-skills-profile-draft";
 
-  function readProfileDraft() {
+  function readDraft() {
     try {
-      return JSON.parse(localStorage.getItem(profileStorageKey) || "null");
+      return JSON.parse(localStorage.getItem(storageKey) || "null");
     } catch {
       return null;
     }
@@ -81,14 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function addSkillLevelControl(label) {
     const checkbox = label.querySelector('input[name="skills"]');
-    if (!checkbox || label.querySelector(".skill-level")) return;
+    if (!checkbox || label.querySelector(".ps-skill-level")) return;
     const select = document.createElement("select");
-    select.className = "select-input skill-level";
-    select.setAttribute("aria-label", `${checkbox.value} proficiency (optional)`);
+    select.className = "ps-select ps-skill-level";
+    select.setAttribute("aria-label", `${checkbox.value} proficiency, optional`);
     select.innerHTML = '<option value="">Level (optional)</option><option>Beginner</option><option>Developing</option><option>Confident</option><option>Experienced</option>';
+    select.hidden = !checkbox.checked;
     select.addEventListener("change", updateFromForm);
     label.append(select);
-    select.hidden = !checkbox.checked;
     checkbox.addEventListener("change", () => {
       select.hidden = !checkbox.checked;
       if (!checkbox.checked) select.value = "";
@@ -96,15 +105,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll("#builder-skills .check-option").forEach(addSkillLevelControl);
+  document.querySelectorAll("#builder-skills .ps-check-option").forEach(addSkillLevelControl);
 
   function filterBuilderSkills() {
-    const labels = [...document.querySelectorAll("#builder-skills .check-option")];
+    const labels = [...document.querySelectorAll("#builder-skills .ps-check-option")];
     const query = (skillBuilderSearch?.value || "").trim().toLowerCase();
     const category = skillCategory?.value || "all";
     let visible = 0;
     labels.forEach((label) => {
-      const matchesText = label.textContent.toLowerCase().includes(query);
+      const checkbox = label.querySelector('input[name="skills"]');
+      const matchesText = (checkbox?.value || label.textContent).toLowerCase().includes(query);
       const matchesCategory = category === "all" || label.dataset.skillCategory === category;
       label.hidden = !(matchesText && matchesCategory);
       if (!label.hidden) visible += 1;
@@ -118,47 +128,50 @@ document.addEventListener("DOMContentLoaded", () => {
   function addEvidenceItem(item = {}) {
     if (!evidenceTemplate || !evidenceItems) return;
     const fragment = evidenceTemplate.content.cloneNode(true);
-    const card = fragment.querySelector(".evidence-item");
-    const field = (selector) => card.querySelector(selector);
+    const card = fragment.querySelector(".ps-evidence-item");
+    const get = (selector) => card.querySelector(selector);
     const id = `evidence-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-
-    [
+    const controls = [
       [".evidence-title", "title"],
       [".evidence-kind", "kind"],
       [".evidence-description", "description"],
       [".evidence-link", "link"],
       [".evidence-related", "related"]
-    ].forEach(([selector, key]) => {
-      const input = field(selector);
+    ];
+
+    controls.forEach(([selector, key]) => {
+      const input = get(selector);
       const label = card.querySelector(`.${selector.slice(1)}-label`);
       input.id = `${id}-${key}`;
       if (label) label.htmlFor = input.id;
       input.value = item[key] || "";
     });
 
-    const fileInput = field(".evidence-file");
+    const fileInput = get(".evidence-file");
     fileInput.id = `${id}-file`;
     card.querySelector(".evidence-file-label").htmlFor = fileInput.id;
     fileInput.dataset.fileName = item.fileName || "";
     fileInput.dataset.fileType = item.fileType || "";
     fileInput.dataset.fileData = item.fileData || "";
-    field(".evidence-public").checked = item.isPublic === true;
-    card.querySelector(".evidence-public-option input").id = `${id}-public`;
-    card.querySelector(".evidence-public-option span").textContent = "Allow this evidence to be public when secure profile publishing is available";
-    card.querySelector(".evidence-public-option").setAttribute("for", `${id}-public`);
-    if (item.fileName) card.querySelector(".evidence-file-status").textContent = `Attached in this browser draft: ${item.fileName}`;
+
+    const privacy = get(".evidence-public");
+    privacy.checked = item.isPublic === true;
+    privacy.id = `${id}-public`;
+    card.querySelector(".ps-public span").textContent = "Allow this evidence to be public when secure profile publishing is available";
+    card.querySelector(".ps-public").setAttribute("for", privacy.id);
+
+    if (item.fileName) get(".evidence-file-status").textContent = `Attached in this browser draft: ${item.fileName}`;
     evidenceItems.append(fragment);
   }
 
   function collectProfile() {
     if (!profileForm) return {};
-    const formData = new FormData(profileForm);
-    const skills = [...profileForm.querySelectorAll('input[name="skills"]:checked')].map((checkbox) => {
-      const level = checkbox.closest(".check-option")?.querySelector(".skill-level")?.value || "";
-      return { name: checkbox.value, level };
-    });
-
-    const evidence = [...(evidenceItems?.querySelectorAll(".evidence-item") || [])].map((card) => ({
+    const data = new FormData(profileForm);
+    const skills = [...profileForm.querySelectorAll('input[name="skills"]:checked')].map((checkbox) => ({
+      name: checkbox.value,
+      level: checkbox.closest(".ps-check-option")?.querySelector(".ps-skill-level")?.value || ""
+    }));
+    const evidence = [...(evidenceItems?.querySelectorAll(".ps-evidence-item") || [])].map((card) => ({
       title: card.querySelector(".evidence-title").value.trim(),
       kind: card.querySelector(".evidence-kind").value,
       description: card.querySelector(".evidence-description").value.trim(),
@@ -171,47 +184,47 @@ document.addEventListener("DOMContentLoaded", () => {
     })).filter((item) => item.title || item.description || item.link || item.fileName);
 
     return {
-      name: String(formData.get("name") || "").trim(),
-      location: String(formData.get("location") || "").trim(),
-      headline: String(formData.get("headline") || "").trim(),
+      name: String(data.get("name") || "").trim(),
+      location: String(data.get("location") || "").trim(),
+      headline: String(data.get("headline") || "").trim(),
       skills,
-      customSkills: String(formData.get("customSkills") || "").trim(),
-      about: String(formData.get("about") || "").trim(),
-      projects: String(formData.get("projects") || "").trim(),
-      training: String(formData.get("training") || "").trim(),
-      workSamples: String(formData.get("workSamples") || "").trim(),
-      goals: String(formData.get("goals") || "").trim(),
-      industries: formData.getAll("industries"),
-      interests: String(formData.get("interests") || "").trim(),
-      roles: String(formData.get("roles") || "").trim(),
-      opportunities: formData.getAll("opportunities"),
+      customSkills: String(data.get("customSkills") || "").trim(),
+      about: String(data.get("about") || "").trim(),
+      projects: String(data.get("projects") || "").trim(),
+      training: String(data.get("training") || "").trim(),
+      workSamples: String(data.get("workSamples") || "").trim(),
+      goals: String(data.get("goals") || "").trim(),
+      industries: data.getAll("industries"),
+      interests: String(data.get("interests") || "").trim(),
+      roles: String(data.get("roles") || "").trim(),
+      opportunities: data.getAll("opportunities"),
       evidence
     };
   }
 
-  function appendTextSection(parent, title, text) {
-    if (!text) return;
+  function makeSection(parent, title, content, className = "") {
+    if (!content) return;
     const section = document.createElement("section");
-    section.className = "profile-preview-section";
+    section.className = `ps-preview-section ${className}`.trim();
     const heading = document.createElement("h3");
     heading.textContent = title;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-    section.append(heading, paragraph);
+    const text = document.createElement("p");
+    text.textContent = content;
+    section.append(heading, text);
     parent.append(section);
   }
 
-  function appendTagSection(parent, title, values) {
+  function makeTags(parent, title, values) {
     if (!values?.length) return;
     const section = document.createElement("section");
-    section.className = "profile-preview-section";
+    section.className = "ps-preview-section";
     const heading = document.createElement("h3");
     heading.textContent = title;
     const tags = document.createElement("div");
-    tags.className = "tag-list";
+    tags.className = "ps-tag-list";
     values.forEach((value) => {
       const tag = document.createElement("span");
-      tag.className = "tag tag--purple";
+      tag.className = "ps-tag";
       tag.textContent = value;
       tags.append(tag);
     });
@@ -235,20 +248,19 @@ document.addEventListener("DOMContentLoaded", () => {
     progressValue.textContent = `${percent}%`;
   }
 
-  function updateProfilePreview(profile) {
+  function updatePreview(profile) {
     if (!profilePreview) return;
     profilePreview.replaceChildren();
 
     const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.style.marginTop = "20px";
+    avatar.className = "ps-avatar";
     avatar.setAttribute("aria-hidden", "true");
     avatar.textContent = profile.name
       ? profile.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()
       : "PS";
 
     const name = document.createElement("p");
-    name.className = "preview-name";
+    name.className = "ps-preview-name";
     name.textContent = profile.name || "Your name will appear here";
     const headline = document.createElement("p");
     headline.textContent = profile.headline || "Add a headline and a few strengths to start shaping your profile.";
@@ -256,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (profile.location) {
       const location = document.createElement("p");
-      location.className = "help-text";
+      location.className = "ps-help";
       location.textContent = profile.location;
       profilePreview.append(location);
     }
@@ -265,23 +277,23 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof skill === "string") return skill;
       return skill.level ? `${skill.name} · ${skill.level}` : skill.name;
     });
-    const customSkills = (profile.customSkills || "").split(",").map((skill) => skill.trim()).filter(Boolean);
-    appendTagSection(profilePreview, "Skills", [...new Set([...selectedSkills, ...customSkills])]);
-    appendTextSection(profilePreview, "Experience", profile.about);
-    appendTextSection(profilePreview, "Projects", profile.projects);
-    appendTextSection(profilePreview, "Certificates and training", profile.training);
-    appendTextSection(profilePreview, "Work samples", profile.workSamples);
+    const customSkills = (profile.customSkills || "").split(",").map((item) => item.trim()).filter(Boolean);
+    makeTags(profilePreview, "Skills", [...new Set([...selectedSkills, ...customSkills])]);
+    makeSection(profilePreview, "Experience", profile.about);
+    makeSection(profilePreview, "Projects", profile.projects);
+    makeSection(profilePreview, "Certificates and training", profile.training);
+    makeSection(profilePreview, "Work samples", profile.workSamples);
 
     (profile.evidence || []).forEach((item) => {
       if (!item.title && !item.description && !item.fileName) return;
       const section = document.createElement("section");
-      section.className = "profile-preview-section preview-evidence-card";
+      section.className = "ps-preview-section ps-preview-evidence";
       const heading = document.createElement("h3");
       heading.textContent = item.title || item.kind || "Evidence";
-      const type = document.createElement("span");
-      type.className = "tag";
-      type.textContent = item.kind || "Evidence";
-      section.append(heading, type);
+      const kind = document.createElement("span");
+      kind.className = "ps-tag";
+      kind.textContent = item.kind || "Evidence";
+      section.append(heading, kind);
       if (item.description) {
         const description = document.createElement("p");
         description.textContent = item.description;
@@ -289,20 +301,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (item.related) {
         const related = document.createElement("p");
-        related.className = "help-text";
+        related.className = "ps-help";
         related.textContent = `Related skills: ${item.related}`;
         section.append(related);
       }
       if (item.fileName) {
         const file = document.createElement("p");
-        file.className = "help-text";
+        file.className = "ps-help";
         file.textContent = `Attached in this browser draft: ${item.fileName}`;
         section.append(file);
       }
       if (item.link) {
         try {
           const url = new URL(item.link);
-          if (url.protocol === "http:" || url.protocol === "https:") {
+          if (url.protocol === "https:" || url.protocol === "http:") {
             const link = document.createElement("a");
             link.href = url.href;
             link.target = "_blank";
@@ -311,25 +323,25 @@ document.addEventListener("DOMContentLoaded", () => {
             section.append(link);
           }
         } catch {
-          // Invalid or incomplete links remain visible in the form for correction.
+          // Leave incomplete or invalid URLs in the form so they can be fixed.
         }
       }
       const privacy = document.createElement("p");
-      privacy.className = "help-text";
+      privacy.className = "ps-help";
       privacy.textContent = item.isPublic ? "Marked for public sharing when publishing is available" : "Private evidence";
       section.append(privacy);
       profilePreview.append(section);
     });
 
-    appendTagSection(profilePreview, "Industries", profile.industries || []);
-    appendTagSection(profilePreview, "Career interests", (profile.interests || "").split(",").map((item) => item.trim()).filter(Boolean));
-    appendTagSection(profilePreview, "Roles you are working towards", (profile.roles || "").split(",").map((item) => item.trim()).filter(Boolean));
-    appendTagSection(profilePreview, "Opportunity types", profile.opportunities || []);
-    appendTextSection(profilePreview, "Career goals", profile.goals);
+    makeTags(profilePreview, "Industries", profile.industries || []);
+    makeTags(profilePreview, "Career interests", (profile.interests || "").split(",").map((item) => item.trim()).filter(Boolean));
+    makeTags(profilePreview, "Roles you are working towards", (profile.roles || "").split(",").map((item) => item.trim()).filter(Boolean));
+    makeTags(profilePreview, "Opportunity types", profile.opportunities || []);
+    makeSection(profilePreview, "Career goals", profile.goals);
 
     if (!selectedSkills.length && !customSkills.length && !profile.about && !profile.projects && !profile.training && !profile.workSamples && !profile.goals && !profile.evidence?.length) {
       const guidance = document.createElement("p");
-      guidance.className = "help-text";
+      guidance.className = "ps-help";
       guidance.textContent = "Your skills, evidence and career direction will appear here as you add them.";
       profilePreview.append(guidance);
     }
@@ -337,75 +349,80 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateFromForm() {
-    updateProfilePreview(collectProfile());
+    updatePreview(collectProfile());
   }
 
-  function fillProfileForm(profile) {
+  function fillForm(profile) {
     if (!profileForm || !profile) return;
-    ["name", "location", "headline", "about", "projects", "training", "workSamples", "goals", "customSkills", "interests", "roles"].forEach((fieldName) => {
-      const field = profileForm.elements.namedItem(fieldName);
-      if (field) field.value = profile[fieldName] || "";
+    ["name", "location", "headline", "about", "projects", "training", "workSamples", "goals", "customSkills", "interests", "roles"].forEach((name) => {
+      const field = profileForm.elements.namedItem(name);
+      if (field) field.value = profile[name] || "";
     });
 
     const savedSkills = new Map((profile.skills || []).map((skill) => typeof skill === "string" ? [skill, ""] : [skill.name, skill.level || ""]));
     profileForm.querySelectorAll('input[name="skills"]').forEach((checkbox) => {
       checkbox.checked = savedSkills.has(checkbox.value);
-      const level = checkbox.closest(".check-option")?.querySelector(".skill-level");
+      const level = checkbox.closest(".ps-check-option")?.querySelector(".ps-skill-level");
       if (level) {
         level.value = savedSkills.get(checkbox.value) || "";
         level.hidden = !checkbox.checked;
       }
     });
 
-    ["industries", "opportunities"].forEach((fieldName) => {
-      const selected = new Set(profile[fieldName] || []);
-      profileForm.querySelectorAll(`[name="${fieldName}"]`).forEach((input) => {
+    ["industries", "opportunities"].forEach((name) => {
+      const selected = new Set(profile[name] || []);
+      profileForm.querySelectorAll(`[name="${name}"]`).forEach((input) => {
         input.selected = selected.has(input.value);
         input.checked = selected.has(input.value);
       });
     });
-
     (profile.evidence || []).forEach(addEvidenceItem);
-    updateProfilePreview(collectProfile());
+    updatePreview(collectProfile());
   }
 
   if (profileForm) {
-    const savedProfile = readProfileDraft();
-    if (savedProfile) fillProfileForm(savedProfile);
-    else updateProfilePreview({});
+    const saved = readDraft();
+    if (saved) fillForm(saved);
+    else updatePreview({});
 
     profileForm.addEventListener("input", updateFromForm);
     profileForm.addEventListener("change", updateFromForm);
 
     addEvidenceButton?.addEventListener("click", () => {
       addEvidenceItem();
-      const newest = evidenceItems?.lastElementChild;
-      newest?.querySelector(".evidence-title")?.focus();
+      evidenceItems?.lastElementChild?.querySelector(".evidence-title")?.focus();
       updateFromForm();
     });
 
     evidenceItems?.addEventListener("click", (event) => {
-      const removeButton = event.target.closest(".remove-evidence");
-      if (!removeButton) return;
-      removeButton.closest(".evidence-item")?.remove();
+      const remove = event.target.closest(".ps-remove");
+      if (!remove) return;
+      remove.closest(".ps-evidence-item")?.remove();
       updateFromForm();
     });
 
     evidenceItems?.addEventListener("change", (event) => {
-      const fileInput = event.target.closest(".evidence-file");
-      if (!fileInput || !fileInput.files?.[0]) return;
-      const file = fileInput.files[0];
-      const status = fileInput.closest(".evidence-item").querySelector(".evidence-file-status");
+      const input = event.target.closest(".evidence-file");
+      if (!input || !input.files?.[0]) return;
+      const file = input.files[0];
+      const status = input.closest(".ps-evidence-item").querySelector(".evidence-file-status");
+      const allowed = /^(image\/|application\/pdf|application\/msword|application\/vnd\.|text\/plain)/.test(file.type) ||
+        /\.(pdf|doc|docx|txt|ppt|pptx)$/i.test(file.name);
+      if (!allowed) {
+        input.value = "";
+        status.textContent = "Choose an image, PDF or supported document file.";
+        return;
+      }
       if (file.size > 1.5 * 1024 * 1024) {
-        fileInput.value = "";
+        input.value = "";
         status.textContent = "That file is over 1.5 MB. Choose a smaller file or add a link instead.";
         return;
       }
       const reader = new FileReader();
       reader.onload = () => {
-        fileInput.dataset.fileName = file.name;
-        fileInput.dataset.fileType = file.type || "application/octet-stream";
-        fileInput.dataset.fileData = String(reader.result || "");
+        input.dataset.fileName = file.name;
+        input.dataset.fileType = file.type || "application/octet-stream";
+        input.dataset.fileData = String(reader.result || "");
         status.textContent = `Attached in this browser draft: ${file.name}`;
         updateFromForm();
       };
@@ -419,8 +436,8 @@ document.addEventListener("DOMContentLoaded", () => {
       event.preventDefault();
       const profile = collectProfile();
       try {
-        localStorage.setItem(profileStorageKey, JSON.stringify(profile));
-        updateProfilePreview(profile);
+        localStorage.setItem(storageKey, JSON.stringify(profile));
+        updatePreview(profile);
         if (profileStatus) profileStatus.textContent = "Draft saved on this device. Your profile is still private.";
       } catch {
         if (profileStatus) profileStatus.textContent = "This browser could not save the draft. Large files may exceed its storage limit. You can still use the preview.";
@@ -429,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   previewProfileButton?.addEventListener("click", () => {
-    updateProfilePreview(collectProfile());
+    updatePreview(collectProfile());
     profilePreview?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     profilePreview?.setAttribute("tabindex", "-1");
     profilePreview?.focus({ preventScroll: true });
@@ -440,16 +457,16 @@ document.addEventListener("DOMContentLoaded", () => {
     clearProfileButton.addEventListener("click", () => {
       profileForm.reset();
       evidenceItems?.replaceChildren();
-      document.querySelectorAll(".skill-level").forEach((select) => {
+      document.querySelectorAll(".ps-skill-level").forEach((select) => {
         select.value = "";
         select.hidden = true;
       });
       try {
-        localStorage.removeItem(profileStorageKey);
+        localStorage.removeItem(storageKey);
       } catch {
-        // The form can still be cleared if browser storage is unavailable.
+        // Keep the form usable if browser storage is unavailable.
       }
-      updateProfilePreview({});
+      updatePreview({});
       if (profileStatus) profileStatus.textContent = "Your profile draft has been cleared.";
     });
   }
